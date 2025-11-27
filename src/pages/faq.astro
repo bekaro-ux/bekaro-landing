@@ -1,0 +1,238 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const faqCategories = [
+    {
+        title: "Ordini e Preordini",
+        questions: [
+            {
+                q: "Come funziona il sistema di pre-ordine?",
+                a: "Quando effettui un pre-ordine, scegli la quantità di carne che desideri (minimo 5kg, massimo 50kg). Il tuo ordine viene registrato e contribuisce al raggiungimento del lotto minimo di 250kg. Una volta raggiunto il lotto, procediamo con la macellazione e preparazione. Ti contatteremo per concordare la consegna."
+            },
+            {
+                q: "Quanto tempo ci vuole per ricevere il mio ordine?",
+                a: "I tempi dipendono dal raggiungimento del lotto minimo di 250kg. Solitamente ci vogliono 10-15 giorni dal momento in cui il lotto viene completato. Riceverai aggiornamenti via email durante tutto il processo."
+            },
+            {
+                q: "Posso annullare il mio pre-ordine?",
+                a: "Sì, puoi annullare il tuo pre-ordine gratuitamente fino al momento in cui il lotto viene confermato (250kg raggiunti). Dopo la conferma del lotto, puoi provare a contattare il nostro servizio clienti per capire se è possibile annullare l'ordine."
+            },
+            {
+                q: "Qual è la quantità minima e massima che posso ordinare?",
+                a: "La quantità minima è 5kg, la massima è 50kg per singolo ordine. Se hai necessità di quantità superiori, contattaci direttamente."
+            }
+        ]
+    },
+    {
+        title: "Prodotto e Qualità",
+        questions: [
+            {
+                q: "Che tagli sono inclusi nel box?",
+                a: "Ogni box include una selezione equilibrata di 13 tagli diversi: Filetto, Costate, Fettine Sceltissime, Straeca, Tagliata, Picanha, Arrosto, Brasato, Muscolo, Spezzatino, Bollito, Macinato e Hamburger. La proporzione è sempre la stessa mentre la quantità varia in base al peso totale ordinato."
+            },
+            {
+                q: "La carne è biologica?",
+                a: "I nostri bovini sono allevati secondo principi Natural Fed: 100% al pascolo, alimentazione a erba e foraggi, zero antibiotici preventivi. Non abbiamo certificazione biologica formale, ma i nostri standard sono superiori a quelli del biologico tradizionale."
+            },
+            {
+                q: "Come viene conservata la carne?",
+                a: "Ogni taglio è confezionato singolarmente sottovuoto. Questo permette una conservazione in frigorifero fino a 20 giorni o in freezer fino a 12 mesi mantenendo intatte tutte le caratteristiche organolettiche."
+            },
+            {
+                q: "Ricevo documentazione sulla tracciabilità?",
+                a: "Sì, ogni box include un documento completo con: dati dell'animale (razza, età, peso), storia dell'allevamento, alimentazione ricevuta, certificazioni sanitarie e informazioni sul macellaio."
+            }
+        ]
+    },
+    {
+        title: "Pagamenti",
+        questions: [
+            {
+                q: "Quali metodi di pagamento accettate?",
+                a: "Offriamo due opzioni: 1) Pre-autorizzazione carta di credito/PayPal (addebito solo alla consegna), 2) Bonifico bancario entro 15 giorni dalla consegna."
+            },
+            {
+                q: "Quando viene effettuato il pagamento?",
+                a: "Con pre-autorizzazione: l'importo viene addebitato solo quando la merce viene spedita. Con bonifico: paghi entro 15 giorni dalla ricezione della merce."
+            },
+            {
+                q: "Devo pagare anticipatamente?",
+                a: "No, nessun pagamento anticipato richiesto. Con la pre-autorizzazione autorizzi l'importo ma non viene scalato. Con il bonifico paghi dopo aver ricevuto e verificato la merce."
+            }
+        ]
+    },
+    {
+        title: "Spedizioni",
+        questions: [
+            {
+                q: "Come viene spedita la carne?",
+                a: "La carne viene consegnata con furgone refrigerato dedicato, mantenendo la catena del freddo per tutta la durata del trasporto."
+            },
+            {
+                q: "Ci sono costi di spedizione?",
+                a: "No, la spedizione è sempre gratuita per tutti gli ordini."
+            },
+            {
+                q: "Spedite in tutta Italia?",
+                a: "Attualmente consegniamo in gran parte del territorio italiano. Verifica la disponibilità per il tuo CAP durante il processo di ordine."
+            }
+        ]
+    },
+    {
+        title: "Generale",
+        questions: [
+            {
+                q: "Cosa significa Natural Fed?",
+                a: "Natural Fed significa che i nostri bovini sono alimentati esclusivamente con erba fresca durante il pascolo e foraggi di qualità durante l'inverno. Nessun cereale, nessun mangime industriale, nessun antibiotico preventivo."
+            },
+            {
+                q: "Posso visitare l'allevamento?",
+                a: "Sì! Organizziamo visite guidate su prenotazione. Contattaci per concordare una data."
+            },
+            {
+                q: "Avete un servizio clienti?",
+                a: "Sì, puoi contattarci via email (info@bekaro.it), telefono (+39 123 456 789) o tramite il form nella pagina Contatti. Rispondiamo entro 24 ore."
+            }
+        ]
+    }
+];
+---
+
+<html lang="it">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<title>FAQ - Domande Frequenti | Bekaro</title>
+		<meta name="description" content="Tutte le risposte alle domande frequenti su ordini, qualità, spedizioni e pagamenti." />
+	</head>
+
+	<body class="bg-light relative overflow-x-hidden">
+		<Header />
+
+		<!-- Hero Section -->
+		<section class="relative overflow-hidden bg-light pt-32 pb-16 px-6">
+			<div class="pointer-events-none absolute inset-0 overflow-hidden">
+				<div class="absolute top-1/4 left-1/4 h-[400px] w-[400px] rounded-full bg-primary/6 blur-[120px]"></div>
+			</div>
+
+			<div class="absolute inset-0 opacity-[0.03]">
+				<div class="h-full w-full" style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"></div>
+			</div>
+
+			<div class="relative z-10 mx-auto max-w-4xl text-center">
+				<div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 shadow-premium">
+					<svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+					</svg>
+					<span class="text-xs font-semibold uppercase tracking-widest text-dark/70">Domande Frequenti</span>
+				</div>
+				<h1 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl lg:text-6xl">
+					FAQ
+				</h1>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Trova rapidamente le risposte alle domande più comuni su ordini, qualità, spedizioni e pagamenti
+				</p>
+			</div>
+		</section>
+
+		<!-- FAQ Categories -->
+		<section class="relative overflow-hidden bg-light py-16 px-6">
+			<div class="relative z-10 mx-auto max-w-4xl space-y-12">
+				{faqCategories.map((category, catIndex) => (
+					<div class="faq-category" style={`animation-delay: ${catIndex * 100}ms`}>
+						<!-- Category Title -->
+						<h2 class="mb-6 text-2xl font-semibold text-dark">{category.title}</h2>
+
+						<!-- Questions -->
+						<div class="space-y-4">
+							{category.questions.map((faq, qIndex) => (
+								<div class="glass-premium rounded-2xl shadow-premium overflow-hidden">
+									<button class="faq-question w-full px-8 py-6 text-left flex items-center justify-between transition-colors hover:bg-white/5">
+										<span class="font-semibold text-dark pr-8">{faq.q}</span>
+										<svg class="faq-icon h-5 w-5 flex-shrink-0 text-primary transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+										</svg>
+									</button>
+									<div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+										<div class="px-8 pb-6 text-sm leading-relaxed text-dark/70">
+											{faq.a}
+										</div>
+									</div>
+								</div>
+							))}
+						</div>
+					</div>
+				))}
+			</div>
+
+			<!-- Contact CTA -->
+			<div class="relative z-10 mx-auto max-w-4xl mt-16">
+				<div class="glass-premium rounded-2xl p-8 shadow-premium text-center">
+					<h3 class="mb-3 text-2xl font-semibold text-dark">Non hai trovato quello che cercavi?</h3>
+					<p class="mb-6 text-base text-dark/70">
+						Contattaci direttamente, saremo felici di rispondere a tutte le tue domande
+					</p>
+					<a 
+						href="/contatti" 
+						class="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-primary-dark hover:shadow-lg hover:scale-105"
+					>
+						<span>Contattaci</span>
+						<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+						</svg>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<Footer />
+
+		<script>
+			// FAQ Toggle
+			document.querySelectorAll('.faq-question').forEach((button) => {
+				button.addEventListener('click', () => {
+					const answer = button.nextElementSibling as HTMLElement;
+					const icon = button.querySelector('.faq-icon') as HTMLElement;
+					const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+
+					if (isOpen) {
+						// Close
+						answer.style.maxHeight = '0';
+						icon.style.transform = 'rotate(0deg)';
+					} else {
+						// Close all others
+						document.querySelectorAll('.faq-answer').forEach((ans) => {
+							(ans as HTMLElement).style.maxHeight = '0';
+						});
+						document.querySelectorAll('.faq-icon').forEach((ic) => {
+							(ic as HTMLElement).style.transform = 'rotate(0deg)';
+						});
+
+						// Open this one
+						answer.style.maxHeight = answer.scrollHeight + 'px';
+						icon.style.transform = 'rotate(180deg)';
+					}
+				});
+			});
+		</script>
+
+		<style>
+			.faq-category {
+				opacity: 0;
+				transform: translateY(20px);
+				animation: fadeInUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+			}
+
+			@keyframes fadeInUp {
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+		</style>
+	</body>
+</html>
+

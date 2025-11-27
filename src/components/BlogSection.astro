@@ -1,0 +1,120 @@
+---
+// Blog Section - Redesign Coerente
+const featuredArticles = [
+    {
+        slug: "mangi-filosofia-chi-alleva",
+        title: "Mangi la filosofia di chi alleva",
+        excerpt: "Perché dietro ogni bistecca Bekaro ci sono valori, scelte e un'idea molto precisa di mondo.",
+        date: "15 Nov 2024",
+        readTime: "5 min"
+    },
+    {
+        slug: "allevamento-intensivo-scelta-prezzo",
+        title: "Allevamento intensivo: quando il cibo diventa industriale",
+        excerpt: "Come siamo passati dalla fattoria alla fabbrica, e cosa significa davvero per la carne che mangi.",
+        date: "12 Nov 2024",
+        readTime: "4 min"
+    },
+    {
+        slug: "biologico-non-basta",
+        title: "Il BIO non è la risposta (da solo)",
+        excerpt: "Perché l'etichetta 'biologica' da sola non garantisce quello che credi.",
+        date: "8 Nov 2024",
+        readTime: "6 min"
+    }
+];
+---
+
+<section id="blog" class="relative overflow-hidden bg-light py-20 px-6">
+	<!-- Subtle Background -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden">
+		<div class="absolute top-1/4 right-1/4 h-[400px] w-[400px] rounded-full bg-secondary/4 blur-[100px]"></div>
+	</div>
+
+	<!-- Grid Pattern -->
+	<div class="absolute inset-0 opacity-[0.03]">
+		<div
+			class="h-full w-full"
+			style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"
+		></div>
+	</div>
+
+	<div class="relative z-10 mx-auto max-w-6xl">
+		<!-- Header -->
+		<div class="mb-16 text-center">
+			<div class="animate-fade-in-up mb-8 opacity-0 delay-100">
+				<h2 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl">
+					Storie di qualità
+				</h2>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Approfondimenti su allevamento, tracciabilità e <span class="font-medium text-dark">vera qualità</span>
+				</p>
+			</div>
+		</div>
+
+		<!-- Articles Grid -->
+		<div class="grid gap-6 md:grid-cols-3 mb-12">
+			{featuredArticles.map((article, index) => (
+				<article class="blog-card group" style={`animation-delay: ${(index + 2) * 100}ms`}>
+					<a href={`/blog/${article.slug}`} class="block h-full">
+						<div class="glass-premium h-full rounded-2xl p-8 shadow-premium transition-all duration-500 hover:shadow-premium-xl hover:-translate-y-1">
+							<!-- Meta -->
+							<div class="mb-4 flex items-center gap-3 text-xs text-dark/60">
+								<time datetime={article.date}>{article.date}</time>
+								<span class="text-dark/30">•</span>
+								<span>{article.readTime} lettura</span>
+							</div>
+
+							<!-- Title -->
+							<h3 class="mb-3 text-xl font-semibold text-dark transition-colors duration-300 group-hover:text-primary">
+								{article.title}
+							</h3>
+
+							<!-- Excerpt -->
+							<p class="mb-6 text-sm leading-relaxed text-dark/70">
+								{article.excerpt}
+							</p>
+
+							<!-- Read More Link -->
+							<div class="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all duration-300 group-hover:gap-3">
+								<span>Leggi l'articolo</span>
+								<svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+								</svg>
+							</div>
+						</div>
+					</a>
+				</article>
+			))}
+		</div>
+
+		<!-- View All Button -->
+		<div class="animate-fade-in-up text-center opacity-0 delay-500">
+			<a 
+				href="/blog" 
+				class="inline-flex items-center gap-2 rounded-full bg-dark px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-primary hover:shadow-lg hover:scale-105"
+			>
+				<span>Leggi tutti gli articoli</span>
+				<svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+				</svg>
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Blog Card Animation */
+	.blog-card {
+		opacity: 0;
+		transform: translateY(20px);
+		animation: fadeInUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+	}
+
+	@keyframes fadeInUp {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>

@@ -1,0 +1,144 @@
+---
+// Come Funziona - Redesign Coerente
+---
+
+<section id="come-funziona" class="relative overflow-hidden bg-light py-20 px-6">
+	<!-- Subtle Background -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden">
+		<div class="absolute top-1/4 left-1/4 h-[400px] w-[400px] rounded-full bg-primary/5 blur-[100px]"></div>
+		<div class="absolute bottom-1/4 right-1/4 h-[400px] w-[400px] rounded-full bg-secondary/4 blur-[100px]"></div>
+	</div>
+
+	<!-- Grid Pattern -->
+	<div class="absolute inset-0 opacity-[0.03]">
+		<div
+			class="h-full w-full"
+			style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"
+		></div>
+	</div>
+
+	<div class="relative z-10 mx-auto max-w-6xl">
+		<!-- Header -->
+		<div class="mb-16 text-center">
+			<div class="animate-fade-in-up mb-8 opacity-0 delay-100">
+				<h2 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl">
+					Come funziona
+				</h2>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Un processo <span class="font-medium text-dark">semplice e trasparente</span>, dal pre-ordine alla consegna
+				</p>
+			</div>
+		</div>
+
+		<!-- Steps Grid -->
+		<div class="grid gap-6 md:grid-cols-3">
+			<!-- Step 1: Preordini -->
+			<div class="step-card group" style="animation-delay: 0.2s">
+				<div class="glass-premium h-full rounded-2xl p-8 shadow-premium transition-all duration-500 hover:shadow-premium-xl hover:-translate-y-1">
+					<!-- Number Badge -->
+					<div class="mb-6 flex items-center gap-4">
+						<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white">
+							<span class="text-xl font-bold">1</span>
+						</div>
+						<div class="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent"></div>
+					</div>
+
+					<!-- Icon -->
+					<div class="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110">
+						<svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+						</svg>
+					</div>
+
+					<!-- Content -->
+					<h3 class="mb-3 text-xl font-semibold text-dark">Preordini</h3>
+					<p class="text-sm leading-relaxed text-dark/70">
+						Scegli la quantità di carne che preferisci (minimo 5kg) e compila il form. <span class="font-medium text-dark">Pagamento alla consegna</span>.
+					</p>
+				</div>
+			</div>
+
+			<!-- Step 2: Raggiungiamo il lotto -->
+			<div class="step-card group" style="animation-delay: 0.3s">
+				<div class="glass-premium h-full rounded-2xl p-8 shadow-premium transition-all duration-500 hover:shadow-premium-xl hover:-translate-y-1">
+					<!-- Number Badge -->
+					<div class="mb-6 flex items-center gap-4">
+						<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-secondary/15 text-secondary-dark transition-all duration-300 group-hover:bg-secondary-dark group-hover:text-white">
+							<span class="text-xl font-bold">2</span>
+						</div>
+						<div class="h-px flex-1 bg-gradient-to-r from-secondary/30 to-transparent"></div>
+					</div>
+
+					<!-- Icon -->
+					<div class="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-secondary/15 text-secondary-dark transition-all duration-300 group-hover:scale-110">
+						<svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+						</svg>
+					</div>
+
+					<!-- Content -->
+					<h3 class="mb-3 text-xl font-semibold text-dark">Raggiungiamo il lotto</h3>
+					<p class="text-sm leading-relaxed text-dark/70">
+						Una volta raggiunto il <span class="font-medium text-dark">lotto minimo (250kg)</span>, procediamo con la macellazione e preparazione.
+					</p>
+				</div>
+			</div>
+
+			<!-- Step 3: Consegniamo -->
+			<div class="step-card group" style="animation-delay: 0.4s">
+				<div class="glass-premium h-full rounded-2xl p-8 shadow-premium transition-all duration-500 hover:shadow-premium-xl hover:-translate-y-1">
+					<!-- Number Badge -->
+					<div class="mb-6 flex items-center gap-4">
+						<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-dark/10 text-dark transition-all duration-300 group-hover:bg-dark group-hover:text-white">
+							<span class="text-xl font-bold">3</span>
+						</div>
+						<div class="h-px flex-1 bg-gradient-to-r from-dark/20 to-transparent"></div>
+					</div>
+
+					<!-- Icon -->
+					<div class="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-dark/10 text-dark transition-all duration-300 group-hover:scale-110">
+						<svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+						</svg>
+					</div>
+
+					<!-- Content -->
+					<h3 class="mb-3 text-xl font-semibold text-dark">Consegniamo</h3>
+					<p class="text-sm leading-relaxed text-dark/70">
+						Ti contatteremo per concordare la consegna. Riceverai <span class="font-medium text-dark">documentazione completa e guida alla cottura</span>.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Bottom CTA -->
+		<div class="animate-fade-in-up mt-16 text-center opacity-0 delay-500">
+			<p class="mb-6 text-base text-dark/70">Pronto per la vera qualità?</p>
+			<a 
+				href="/preordine" 
+				class="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-primary-dark hover:shadow-lg hover:scale-105"
+			>
+				<span>Preordina ora</span>
+				<svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+				</svg>
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Step Card Animation */
+	.step-card {
+		opacity: 0;
+		transform: translateY(20px);
+		animation: fadeInUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+	}
+
+	@keyframes fadeInUp {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>

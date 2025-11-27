@@ -1,0 +1,992 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<html lang="it">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Preordina il tuo Box - Bekaro</title>
+		<meta name="description" content="Preordina il tuo box di carne tracciabile al 100%. Selezione curata dei migliori tagli, allevamento al pascolo, massima trasparenza." />
+	</head>
+
+	<body class="bg-light relative overflow-x-hidden">
+		<Header />
+
+		<!-- Hero Section -->
+		<section class="relative overflow-hidden bg-light pt-32 pb-16 px-6">
+			<!-- Background Elements -->
+			<div class="pointer-events-none absolute inset-0 overflow-hidden">
+				<div class="absolute top-1/4 left-1/4 h-[500px] w-[500px] rounded-full bg-primary/8 blur-[120px]"></div>
+				<div class="absolute bottom-1/4 right-1/4 h-[400px] w-[400px] rounded-full bg-secondary/6 blur-[120px]"></div>
+			</div>
+
+			<!-- Grid Pattern -->
+			<div class="absolute inset-0 opacity-[0.03]">
+				<div
+					class="h-full w-full"
+					style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"
+				></div>
+			</div>
+
+			<div class="relative z-10 mx-auto max-w-4xl text-center">
+				<div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 shadow-premium">
+					<span class="relative flex h-1.5 w-1.5">
+						<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
+						<span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary"></span>
+					</span>
+					<span class="text-xs font-semibold uppercase tracking-widest text-dark/70">Pre-ordine Aperto</span>
+				</div>
+				<h1 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl lg:text-6xl">
+					Preordina il tuo box Bekaro
+				</h1>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Scegli la quantità che preferisci e ricevi una selezione equilibrata dei migliori tagli. <br class="hidden md:block" />
+					<span class="font-medium text-dark">Pagamento alla consegna, nessun rischio.</span>
+				</p>
+			</div>
+		</section>
+
+		<!-- Benefits Section -->
+		<section class="relative overflow-hidden bg-light py-12 px-6">
+			<div class="relative z-10 mx-auto max-w-6xl">
+				<div class="grid gap-6 md:grid-cols-3">
+					<!-- Benefit 1 -->
+					<div class="glass-premium rounded-2xl p-6 shadow-premium text-center">
+						<div class="mb-4 flex justify-center">
+							<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+								<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+								</svg>
+							</div>
+						</div>
+						<h3 class="mb-2 text-lg font-semibold text-dark">100% Tracciabile</h3>
+						<p class="text-sm text-dark/70">Ogni box include la documentazione completa dell'animale</p>
+					</div>
+
+					<!-- Benefit 2 -->
+					<div class="glass-premium rounded-2xl p-6 shadow-premium text-center">
+						<div class="mb-4 flex justify-center">
+							<div class="flex h-12 w-12 items-center justify-center rounded-full bg-secondary/15 text-secondary-dark">
+								<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+								</svg>
+							</div>
+						</div>
+						<h3 class="mb-2 text-lg font-semibold text-dark">Pagamento alla consegna</h3>
+						<p class="text-sm text-dark/70">Nessun pagamento anticipato, zero rischi</p>
+					</div>
+
+					<!-- Benefit 3 -->
+					<div class="glass-premium rounded-2xl p-6 shadow-premium text-center">
+						<div class="mb-4 flex justify-center">
+							<div class="flex h-12 w-12 items-center justify-center rounded-full bg-dark/10 text-dark">
+								<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+								</svg>
+							</div>
+						</div>
+						<h3 class="mb-2 text-lg font-semibold text-dark">Spedizione gratuita</h3>
+						<p class="text-sm text-dark/70">Consegna refrigerata inclusa nel prezzo</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Main Preordine Section -->
+		<section class="relative overflow-hidden bg-light py-20 px-6">
+			<div class="relative z-10 mx-auto max-w-6xl">
+				<div class="grid items-start gap-12 lg:grid-cols-2">
+					<!-- Left: Box Info -->
+					<div class="preordine-info space-y-8">
+						<!-- Info Box -->
+						<div class="glass-premium rounded-2xl p-8 shadow-premium">
+							<h3 class="mb-4 text-xl font-semibold text-dark">Cosa include il tuo box</h3>
+							<p class="mb-6 text-sm text-dark/70">
+								Ogni box è una selezione curata dei migliori tagli, proporzionati per offrirti un'esperienza completa e variegata.
+							</p>
+
+							<div class="h-px bg-gradient-to-r from-transparent via-dark/10 to-transparent mb-6"></div>
+
+							<!-- Tagli Inclusi -->
+							<div class="grid grid-cols-2 gap-x-6 gap-y-3">
+								{[
+									'Filetto',
+									'Costate',
+									'Fettine Sceltissime',
+									'Straeca',
+									'Tagliata',
+									'Picanha',
+									'Arrosto',
+									'Brasato',
+									'Muscolo',
+									'Spezzatino',
+									'Bollito',
+									'Macinato',
+									'Hamburger',
+								].map((taglio) => (
+									<div class="flex items-center gap-2 text-sm text-dark/70">
+										<svg class="h-4 w-4 flex-shrink-0 text-primary" fill="currentColor" viewBox="0 0 20 20">
+											<path
+												fill-rule="evenodd"
+												d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+												clip-rule="evenodd"></path>
+										</svg>
+										<span>{taglio}</span>
+									</div>
+								))}
+							</div>
+						</div>
+
+						<!-- Come Funziona -->
+						<div class="glass-premium rounded-2xl p-8 shadow-premium">
+							<h4 class="mb-4 text-xl font-semibold text-dark">Come funziona il pre-ordine</h4>
+							<div class="space-y-4 text-base text-dark/70">
+								<div class="flex items-start gap-3">
+									<div class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+										1
+									</div>
+									<p class="leading-relaxed">
+										<strong class="font-semibold text-dark">Preordina la quantità:</strong> Scegli i kg di carne che desideri. Minimo 5kg, massimo 50kg.
+									</p>
+								</div>
+								<div class="flex items-start gap-3">
+									<div class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+										2
+									</div>
+									<p class="leading-relaxed">
+										<strong class="font-semibold text-dark">Raggiungiamo il lotto:</strong> Una volta raggiunto il lotto minimo di 250kg, procediamo con la macellazione e preparazione.
+									</p>
+								</div>
+								<div class="flex items-start gap-3">
+									<div class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+										3
+									</div>
+									<p class="leading-relaxed">
+										<strong class="font-semibold text-dark">Consegna organizzata:</strong> Ti contatteremo per concordare la data e l'orario di consegna più comodi per te.
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Garanzie -->
+						<div class="glass-premium rounded-2xl p-8 shadow-premium">
+							<h4 class="mb-4 text-xl font-semibold text-dark">Le nostre garanzie</h4>
+							<ul class="space-y-3 text-sm text-dark/70">
+								<li class="flex items-start gap-3">
+									<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+										<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+									</svg>
+									<span>Soddisfatto o rimborsato entro 30 giorni</span>
+								</li>
+								<li class="flex items-start gap-3">
+									<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+										<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+									</svg>
+									<span>Consegna refrigerata garantita</span>
+								</li>
+								<li class="flex items-start gap-3">
+									<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+										<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+									</svg>
+									<span>Documentazione completa di tracciabilità</span>
+								</li>
+								<li class="flex items-start gap-3">
+									<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+										<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+									</svg>
+									<span>Assistenza clienti sempre disponibile</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+
+					<!-- Right: Form Preordine -->
+					<div class="preordine-form sticky top-24">
+						<form id="preordine-form" class="glass-premium rounded-2xl p-8 shadow-premium-xl">
+							<h3 class="mb-6 text-xl font-semibold text-dark">Completa il tuo pre-ordine</h3>
+
+							<!-- Quantità in KG -->
+							<div class="mb-6">
+								<label for="kg-quantita" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-dark/60"
+									>Quantità di carne (kg)</label
+								>
+								<div class="flex items-center gap-3">
+									<button type="button" id="kg-minus" class="qty-btn-minimal">
+										<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"></path>
+										</svg>
+									</button>
+									<input
+										type="number"
+										id="kg-quantita"
+										name="kg-quantita"
+										value="5"
+										min="5"
+										max="50"
+										step="1"
+										required
+										class="qty-input-minimal"
+										readonly
+									/>
+									<button type="button" id="kg-plus" class="qty-btn-minimal">
+										<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+										</svg>
+									</button>
+								</div>
+								<div class="mt-4 text-center rounded-xl bg-primary/5 p-4">
+									<div class="text-xs uppercase tracking-wider text-dark/50">Totale</div>
+									<div class="text-3xl font-bold text-primary" id="total-price">€170</div>
+									<div class="text-xs text-dark/50">€34/kg · Spedizione gratuita</div>
+								</div>
+							</div>
+
+							<!-- Nome Cognome -->
+							<div class="mb-4 grid gap-4 sm:grid-cols-2">
+								<div>
+									<label for="nome" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-dark/60"
+										>Nome</label
+									>
+									<input
+										type="text"
+										id="nome"
+										name="nome"
+										required
+										class="form-input-minimal"
+										placeholder="Mario"
+									/>
+								</div>
+								<div>
+									<label for="cognome" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-dark/60"
+										>Cognome</label
+									>
+									<input
+										type="text"
+										id="cognome"
+										name="cognome"
+										required
+										class="form-input-minimal"
+										placeholder="Rossi"
+									/>
+								</div>
+							</div>
+
+							<!-- Email -->
+							<div class="mb-4">
+								<label for="email" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-dark/60"
+									>Email</label
+								>
+								<input
+									type="email"
+									id="email"
+									name="email"
+									required
+									class="form-input-minimal"
+									placeholder="mario.rossi@email.com"
+								/>
+							</div>
+
+							<!-- Telefono -->
+							<div class="mb-4">
+								<label for="telefono" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-dark/60"
+									>Telefono</label
+								>
+								<input
+									type="tel"
+									id="telefono"
+									name="telefono"
+									required
+									class="form-input-minimal"
+									placeholder="+39 333 123 4567"
+								/>
+							</div>
+
+							<!-- Indirizzo -->
+							<div class="mb-4">
+								<label for="indirizzo" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-dark/60"
+									>Indirizzo Spedizione</label
+								>
+								<input
+									type="text"
+									id="indirizzo"
+									name="indirizzo"
+									required
+									class="form-input-minimal"
+									placeholder="Via Roma 123"
+								/>
+							</div>
+
+							<!-- Città e CAP -->
+							<div class="mb-6 grid gap-4 sm:grid-cols-2">
+								<div>
+									<label for="citta" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-dark/60"
+										>Città</label
+									>
+									<input
+										type="text"
+										id="citta"
+										name="citta"
+										required
+										class="form-input-minimal"
+										placeholder="Milano"
+									/>
+								</div>
+								<div>
+									<label for="cap" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-dark/60"
+										>CAP</label
+									>
+									<input
+										type="text"
+										id="cap"
+										name="cap"
+										required
+										pattern="[0-9]{5}"
+										class="form-input-minimal"
+										placeholder="20100"
+									/>
+								</div>
+							</div>
+
+							<!-- Note (opzionale) -->
+							<div class="mb-6">
+								<label for="note" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-dark/60"
+									>Note (opzionale)</label
+								>
+								<textarea
+									id="note"
+									name="note"
+									rows="3"
+									class="form-input-minimal resize-none"
+									placeholder="Eventuali richieste o preferenze..."
+								></textarea>
+							</div>
+
+							<!-- Divider -->
+							<div class="mb-6 h-px bg-gradient-to-r from-transparent via-dark/10 to-transparent"></div>
+
+							<!-- Payment Method Selection -->
+							<div class="mb-6">
+								<h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-dark">
+									Seleziona Metodo di Pagamento
+								</h3>
+
+								<!-- Payment Methods Cards -->
+								<div class="space-y-3">
+									<!-- Method 1: Pre-authorization -->
+									<label class="payment-method-card group cursor-pointer" data-method="preauth">
+										<input 
+											type="radio" 
+											name="payment-method" 
+											value="preauth" 
+											class="payment-radio" 
+											required
+											checked
+										/>
+										<div class="payment-card-content">
+											<div class="flex items-start justify-between">
+												<div class="flex items-start gap-3">
+													<div class="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-all group-hover:bg-primary/20">
+														<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+														</svg>
+													</div>
+													<div>
+														<p class="font-semibold text-dark">Pre-autorizzazione Carta/PayPal</p>
+														<p class="mt-1 text-xs text-dark/60">
+															Addebito solo alla spedizione • Annullamento gratuito fino al lotto
+														</p>
+													</div>
+												</div>
+												<div class="payment-check-indicator">
+													<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+														<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+													</svg>
+												</div>
+											</div>
+											<div class="mt-2 flex items-center gap-2">
+												<span class="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+													Consigliato
+												</span>
+											</div>
+										</div>
+									</label>
+
+									<!-- Method 2: Bonifico -->
+									<label class="payment-method-card group cursor-pointer" data-method="bonifico">
+										<input 
+											type="radio" 
+											name="payment-method" 
+											value="bonifico" 
+											class="payment-radio"
+											required
+										/>
+										<div class="payment-card-content">
+											<div class="flex items-start justify-between">
+												<div class="flex items-start gap-3">
+													<div class="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-secondary/15 text-secondary-dark transition-all group-hover:bg-secondary/25">
+														<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+														</svg>
+													</div>
+													<div>
+														<p class="font-semibold text-dark">Bonifico Bancario</p>
+														<p class="mt-1 text-xs text-dark/60">
+															Pagamento entro 15gg dalla consegna • Zero anticipi
+														</p>
+													</div>
+												</div>
+												<div class="payment-check-indicator">
+													<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+														<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+													</svg>
+												</div>
+											</div>
+										</div>
+									</label>
+								</div>
+							</div>
+
+							<!-- Payment Details Sections -->
+							<!-- Pre-authorization Details (Stripe - shown by default) -->
+							<div id="preauth-details" class="payment-details mb-6">
+								<div class="rounded-xl bg-primary/5 border border-primary/20 p-4">
+									<div class="mb-3 flex items-center gap-2">
+										<svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+										</svg>
+										<p class="text-xs font-bold uppercase tracking-wider text-primary">Come Funziona</p>
+									</div>
+									<ul class="space-y-2 text-xs text-dark/70">
+										<li class="flex items-start gap-2">
+											<span class="text-primary">•</span>
+											<span>Al prossimo step ti verrà chiesto di autorizzare il pagamento</span>
+										</li>
+										<li class="flex items-start gap-2">
+											<span class="text-primary">•</span>
+											<span><strong>Nessun addebito immediato:</strong> i soldi rimangono sul tuo conto</span>
+										</li>
+										<li class="flex items-start gap-2">
+											<span class="text-primary">•</span>
+											<span><strong>Addebito alla spedizione:</strong> paghi solo quando la carne viene preparata</span>
+										</li>
+										<li class="flex items-start gap-2">
+											<span class="text-primary">•</span>
+											<span><strong>Annullamento gratuito:</strong> fino al raggiungimento del lotto (250kg)</span>
+										</li>
+									</ul>
+									<div class="mt-3 flex items-center gap-2 text-[10px] text-dark/50">
+										<svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+										</svg>
+										<span>Pagamenti sicuri elaborati tramite Stripe</span>
+									</div>
+								</div>
+							</div>
+
+							<!-- Bonifico Details (shown when selected) -->
+							<div id="bonifico-details" class="payment-details mb-6 hidden">
+								<div class="rounded-xl bg-secondary/10 border border-secondary/30 p-4">
+									<div class="mb-3 flex items-center gap-2">
+										<svg class="h-4 w-4 text-secondary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+										</svg>
+										<p class="text-xs font-bold uppercase tracking-wider text-secondary-dark">Condizioni Bonifico</p>
+									</div>
+									<ul class="space-y-2 text-xs text-dark/70">
+										<li class="flex items-start gap-2">
+											<span class="text-secondary-dark">•</span>
+											<span><strong>Zero anticipi:</strong> ricevi prima la merce, poi paghi</span>
+										</li>
+										<li class="flex items-start gap-2">
+											<span class="text-secondary-dark">•</span>
+											<span><strong>15 giorni per pagare:</strong> dalla data di consegna indicata sul DDT</span>
+										</li>
+										<li class="flex items-start gap-2">
+											<span class="text-secondary-dark">•</span>
+											<span>Riceverai coordinate bancarie e istruzioni con la merce</span>
+										</li>
+									</ul>
+									
+									<!-- Bonifico Checkbox (required) -->
+									<div class="mt-4 rounded-lg bg-white/60 p-3">
+										<label class="group flex cursor-pointer items-start gap-3">
+											<input 
+												type="checkbox" 
+												id="bonifico-terms"
+												class="form-checkbox-minimal mt-0.5" 
+												required
+												disabled
+											/>
+											<span class="text-xs leading-relaxed text-dark/70">
+												<strong class="text-dark">Accetto le condizioni vincolanti:</strong> mi impegno a effettuare il bonifico entro 15 giorni dalla consegna. In caso di mancato pagamento, Bekaro si riserva di intraprendere azioni legali per il recupero crediti.
+											</span>
+										</label>
+									</div>
+								</div>
+							</div>
+
+							<!-- Privacy -->
+							<div class="mb-6">
+								<label class="group flex cursor-pointer items-start gap-3">
+									<input type="checkbox" id="privacy-checkbox" required class="form-checkbox-minimal" />
+									<span class="text-xs leading-relaxed text-dark/70">
+										Accetto la <a href="/privacy" class="text-primary underline hover:text-primary-dark"
+											>Privacy Policy</a
+										> e autorizzo il trattamento dei dati personali per la gestione dell'ordine.
+									</span>
+								</label>
+							</div>
+
+							<!-- Submit Button -->
+							<button type="submit" id="submit-btn" class="btn-submit-minimal group w-full">
+								<span id="button-text" class="relative z-10 flex items-center justify-center gap-2">
+									<span id="submit-button-text">Continua al Pagamento</span>
+									<svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+									</svg>
+								</span>
+								
+								<!-- Loading Spinner (hidden by default) -->
+								<span id="loading-spinner" class="absolute inset-0 flex items-center justify-center opacity-0 pointer-events-none">
+									<svg class="h-6 w-6 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+										<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+										<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+									</svg>
+								</span>
+							</button>
+
+							<!-- Success/Error Message (hidden by default) -->
+							<div id="form-message" class="mt-4 hidden rounded-xl p-4">
+								<div class="flex items-center gap-3">
+									<div id="message-icon"></div>
+									<div>
+										<p id="message-title" class="font-semibold text-sm"></p>
+										<p id="message-text" class="text-xs mt-1"></p>
+									</div>
+								</div>
+							</div>
+
+							<!-- Dynamic Info based on payment method -->
+							<div class="mt-4 text-center text-xs text-dark/50">
+								<p id="payment-info-text">
+									Riceverai una email di conferma. Nessun pagamento anticipato richiesto.
+								</p>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<Footer />
+
+		<script>
+			// Payment Method Selection
+			const paymentRadios = document.querySelectorAll('.payment-radio');
+			const preauthDetails = document.getElementById('preauth-details');
+			const bonificoDetails = document.getElementById('bonifico-details');
+			const bonificoTermsCheckbox = document.getElementById('bonifico-terms') as HTMLInputElement;
+			const submitButtonText = document.getElementById('submit-button-text');
+			const paymentInfoText = document.getElementById('payment-info-text');
+
+			// Handle payment method change
+			paymentRadios.forEach(radio => {
+				radio.addEventListener('change', (e) => {
+					const selectedMethod = (e.target as HTMLInputElement).value;
+					
+					if (selectedMethod === 'preauth') {
+						// Show pre-auth details, hide bonifico
+						preauthDetails?.classList.remove('hidden');
+						bonificoDetails?.classList.add('hidden');
+						
+						// Disable bonifico terms checkbox
+						if (bonificoTermsCheckbox) {
+							bonificoTermsCheckbox.disabled = true;
+							bonificoTermsCheckbox.required = false;
+							bonificoTermsCheckbox.checked = false;
+						}
+						
+						// Update button text
+						if (submitButtonText) {
+							submitButtonText.textContent = 'Continua al Pagamento';
+						}
+						
+						// Update info text
+						if (paymentInfoText) {
+							paymentInfoText.textContent = 'Sarai reindirizzato alla pagina sicura di pagamento. Nessun addebito immediato.';
+						}
+					} else if (selectedMethod === 'bonifico') {
+						// Show bonifico details, hide pre-auth
+						bonificoDetails?.classList.remove('hidden');
+						preauthDetails?.classList.add('hidden');
+						
+						// Enable bonifico terms checkbox
+						if (bonificoTermsCheckbox) {
+							bonificoTermsCheckbox.disabled = false;
+							bonificoTermsCheckbox.required = true;
+						}
+						
+						// Update button text
+						if (submitButtonText) {
+							submitButtonText.textContent = 'Conferma Pre-ordine';
+						}
+						
+						// Update info text
+						if (paymentInfoText) {
+							paymentInfoText.textContent = 'Riceverai conferma via email. Pagamento entro 15gg dalla consegna.';
+						}
+					}
+				});
+			});
+
+			// Quantity Buttons
+			const kgInput = document.getElementById('kg-quantita') as HTMLInputElement;
+			const kgMinus = document.getElementById('kg-minus');
+			const kgPlus = document.getElementById('kg-plus');
+			const totalPrice = document.getElementById('total-price');
+			const pricePerKg = 34;
+			const minKg = 5;
+			const maxKg = 50;
+
+			function updateKgTotal() {
+				const currentKg = parseInt(kgInput.value) || minKg;
+				const total = pricePerKg * currentKg;
+				if (totalPrice) {
+					totalPrice.textContent = `€${total}`;
+				}
+			}
+
+			kgMinus?.addEventListener('click', () => {
+				const currentValue = parseInt(kgInput.value) || minKg;
+				if (currentValue > minKg) {
+					kgInput.value = (currentValue - 1).toString();
+					updateKgTotal();
+				}
+			});
+
+			kgPlus?.addEventListener('click', () => {
+				const currentValue = parseInt(kgInput.value) || minKg;
+				if (currentValue < maxKg) {
+					kgInput.value = (currentValue + 1).toString();
+					updateKgTotal();
+				}
+			});
+
+			// Form Submit with Enhanced UX
+			const form = document.getElementById('preordine-form') as HTMLFormElement;
+			const submitBtn = document.getElementById('submit-btn');
+			const buttonText = document.getElementById('button-text');
+			const loadingSpinner = document.getElementById('loading-spinner');
+			const formMessage = document.getElementById('form-message');
+			const messageIcon = document.getElementById('message-icon');
+			const messageTitle = document.getElementById('message-title');
+			const messageText = document.getElementById('message-text');
+
+			form?.addEventListener('submit', async (e: Event) => {
+				e.preventDefault();
+
+				// Get form data
+				const formData = new FormData(form);
+				const data = Object.fromEntries(formData);
+				const paymentMethod = data['payment-method'];
+
+				// Show loading state
+				if (submitBtn && buttonText && loadingSpinner) {
+					submitBtn.disabled = true;
+					buttonText.style.opacity = '0';
+					loadingSpinner.style.opacity = '1';
+					loadingSpinner.style.pointerEvents = 'auto';
+				}
+
+				// Hide previous messages
+				formMessage?.classList.add('hidden');
+
+				console.log('Pre-ordine inviato:', data);
+
+				// Simulate API call (replace with actual API endpoint)
+				try {
+					await new Promise(resolve => setTimeout(resolve, 2000));
+
+					// Simulate random success/error (90% success rate)
+					const isSuccess = Math.random() > 0.1;
+
+					if (isSuccess) {
+						if (paymentMethod === 'preauth') {
+							// Pre-authorization flow
+							// In production: redirect to Stripe Checkout
+							// For now: show message and simulate redirect
+							showMessage(
+								'success',
+								'Reindirizzamento al pagamento...',
+								'Ti stiamo reindirizzando alla pagina sicura di pagamento. Attendere...'
+							);
+
+							// Simulate redirect to Stripe after 2 seconds
+							setTimeout(() => {
+								// In production this would be:
+								// window.location.href = stripeCheckoutUrl;
+								
+								// For now, show completion message
+								showMessage(
+									'success',
+									'Pre-ordine registrato!',
+									`Grazie ${data.nome}! In produzione saresti reindirizzato a Stripe per completare la pre-autorizzazione. Riceverai conferma via email a ${data.email}`
+								);
+								
+								// Reset form after 5 seconds
+								setTimeout(() => {
+									form.reset();
+									kgInput.value = minKg.toString();
+									updateKgTotal();
+									formMessage?.classList.add('hidden');
+									// Re-select pre-auth by default
+									const preauthRadio = document.querySelector('input[value="preauth"]') as HTMLInputElement;
+									if (preauthRadio) preauthRadio.click();
+								}, 7000);
+							}, 2000);
+						} else {
+							// Bonifico flow - direct confirmation
+							showMessage(
+								'success',
+								'Pre-ordine confermato!',
+								`Grazie ${data.nome}! Riceverai conferma via email a ${data.email}. Le coordinate bancarie per il bonifico ti verranno inviate con la merce.`
+							);
+
+							// Reset form after 5 seconds
+							setTimeout(() => {
+								form.reset();
+								kgInput.value = minKg.toString();
+								updateKgTotal();
+								formMessage?.classList.add('hidden');
+								// Re-select pre-auth by default
+								const preauthRadio = document.querySelector('input[value="preauth"]') as HTMLInputElement;
+								if (preauthRadio) preauthRadio.click();
+							}, 5000);
+						}
+					} else {
+						// Error
+						showMessage(
+							'error',
+							'Ops, qualcosa è andato storto',
+							'Si è verificato un errore. Per favore riprova o contattaci direttamente.'
+						);
+					}
+				} catch (error) {
+					// Network error
+					showMessage(
+						'error',
+						'Errore di connessione',
+						'Controlla la tua connessione e riprova.'
+					);
+				} finally {
+					// Reset button state (only if not redirecting)
+					if (paymentMethod !== 'preauth' || Math.random() <= 0.1) {
+						if (submitBtn && buttonText && loadingSpinner) {
+							submitBtn.disabled = false;
+							buttonText.style.opacity = '1';
+							loadingSpinner.style.opacity = '0';
+							loadingSpinner.style.pointerEvents = 'none';
+						}
+					}
+				}
+			});
+
+			function showMessage(type: 'success' | 'error', title: string, text: string) {
+				if (!formMessage || !messageIcon || !messageTitle || !messageText) return;
+
+				// Set message content
+				messageTitle.textContent = title;
+				messageText.textContent = text;
+
+				// Set icon and colors based on type
+				if (type === 'success') {
+					formMessage.className = 'mt-4 rounded-xl p-4 bg-green-50 border border-green-200';
+					messageIcon.innerHTML = `
+						<svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+						</svg>
+					`;
+					messageTitle.className = 'font-semibold text-sm text-green-900';
+					messageText.className = 'text-xs mt-1 text-green-700';
+				} else {
+					formMessage.className = 'mt-4 rounded-xl p-4 bg-red-50 border border-red-200';
+					messageIcon.innerHTML = `
+						<svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+						</svg>
+					`;
+					messageTitle.className = 'font-semibold text-sm text-red-900';
+					messageText.className = 'text-xs mt-1 text-red-700';
+				}
+
+				// Show message with animation
+				formMessage.classList.remove('hidden');
+				formMessage.style.opacity = '0';
+				formMessage.style.transform = 'translateY(10px)';
+				
+				requestAnimationFrame(() => {
+					formMessage.style.transition = 'all 0.3s ease';
+					formMessage.style.opacity = '1';
+					formMessage.style.transform = 'translateY(0)';
+				});
+			}
+
+			// Initial total update
+			updateKgTotal();
+		</script>
+
+		<style>
+			/* Animations */
+			.preordine-info,
+			.preordine-form {
+				opacity: 0;
+				transform: translateY(20px);
+				animation: revealUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+			}
+
+			.preordine-info {
+				animation-delay: 0.2s;
+			}
+
+			.preordine-form {
+				animation-delay: 0.4s;
+			}
+
+			@keyframes revealUp {
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			/* Form Inputs Minimal */
+			.form-input-minimal {
+				width: 100%;
+				padding: 0.75rem 1rem;
+				background: rgba(255, 255, 255, 0.4);
+				border: 1px solid rgba(43, 45, 66, 0.08);
+				border-radius: 0.75rem;
+				color: #2b2d42;
+				font-size: 0.9375rem;
+				transition: all 0.3s ease;
+				backdrop-filter: blur(5px);
+				-webkit-backdrop-filter: blur(5px);
+			}
+
+			.form-input-minimal:focus {
+				outline: none;
+				background: rgba(255, 255, 255, 0.7);
+				border-color: #ef233c;
+				box-shadow: 0 0 0 3px rgba(239, 35, 60, 0.1);
+			}
+
+			.form-input-minimal::placeholder {
+				color: rgba(43, 45, 66, 0.3);
+			}
+
+			/* Quantity Controls Minimal */
+			.qty-btn-minimal {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 2.8rem;
+				height: 2.8rem;
+				background: rgba(255, 255, 255, 0.4);
+				border: 1px solid rgba(43, 45, 66, 0.08);
+				border-radius: 0.6rem;
+				color: #2b2d42;
+				transition: all 0.3s ease;
+				cursor: pointer;
+				backdrop-filter: blur(5px);
+				-webkit-backdrop-filter: blur(5px);
+			}
+
+			.qty-btn-minimal:hover {
+				background: rgba(239, 35, 60, 0.1);
+				border-color: rgba(239, 35, 60, 0.3);
+				color: #ef233c;
+			}
+
+			.qty-input-minimal {
+				width: 5rem;
+				text-align: center;
+				font-weight: 700;
+				font-size: 1.25rem;
+				background: rgba(255, 255, 255, 0.4);
+				border: 1px solid rgba(43, 45, 66, 0.08);
+				border-radius: 0.6rem;
+				padding: 0.5rem;
+				color: #2b2d42;
+				backdrop-filter: blur(5px);
+				-webkit-backdrop-filter: blur(5px);
+			}
+
+			/* Checkbox Minimal */
+			.form-checkbox-minimal {
+				width: 1.25rem;
+				height: 1.25rem;
+				border-radius: 0.375rem;
+				border: 2px solid rgba(43, 45, 66, 0.2);
+				cursor: pointer;
+				flex-shrink: 0;
+				margin-top: 0.125rem;
+				background-color: rgba(255, 255, 255, 0.4);
+				transition: all 0.3s ease;
+			}
+
+			.form-checkbox-minimal:checked {
+				background-color: #ef233c;
+				border-color: #ef233c;
+			}
+
+			/* Submit Button Minimal */
+			.btn-submit-minimal {
+				width: 100%;
+				padding: 1rem;
+				background: linear-gradient(135deg, #ef233c 0%, #d41f35 100%);
+				color: white;
+				font-weight: 700;
+				font-size: 1rem;
+				border: none;
+				border-radius: 0.75rem;
+				cursor: pointer;
+				transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+				box-shadow: 0 4px 16px rgba(239, 35, 60, 0.25);
+				position: relative;
+				overflow: hidden;
+			}
+
+			.btn-submit-minimal:disabled {
+				cursor: not-allowed;
+				opacity: 0.7;
+			}
+
+			.btn-submit-minimal::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(135deg, #ff4d63 0%, #ef233c 100%);
+				opacity: 0;
+				transition: opacity 0.3s ease;
+			}
+
+			.btn-submit-minimal:hover:not(:disabled)::before {
+				opacity: 1;
+			}
+
+			.btn-submit-minimal:hover:not(:disabled) {
+				transform: translateY(-2px);
+				box-shadow: 0 8px 24px rgba(239, 35, 60, 0.35);
+			}
+
+			.btn-submit-minimal:active:not(:disabled) {
+				transform: translateY(0);
+			}
+		</style>
+	</body>
+</html>
+

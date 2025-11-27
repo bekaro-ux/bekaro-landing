@@ -1,0 +1,225 @@
+---
+// Componente Cursor Follower - Fluido e performante
+---
+
+<!-- Cursor Follower Element -->
+<div id="cursor-follower" class="cursor-follower">
+	<div class="cursor-follower-inner"></div>
+</div>
+
+<script>
+	// ============================================
+	// ADVANCED CURSOR FOLLOWER - Ultra Smooth
+	// ============================================
+
+	class CursorFollower {
+		private follower: HTMLElement | null;
+		private inner: HTMLElement | null;
+		private mouseX: number = 0;
+		private mouseY: number = 0;
+		private followerX: number = 0;
+		private followerY: number = 0;
+		private innerX: number = 0;
+		private innerY: number = 0;
+		private isActive: boolean = false;
+		private rafId: number | null = null;
+
+		// Parametri di smoothing ottimizzati
+		private readonly OUTER_SMOOTHING = 0.18; // Più veloce per responsività
+		private readonly INNER_SMOOTHING = 0.25; // Ancora più veloce per effetto layered
+		private readonly ACTIVATION_SCALE = 2.5;
+
+		constructor() {
+			this.follower = document.getElementById('cursor-follower');
+			this.inner = this.follower?.querySelector('.cursor-follower-inner') as HTMLElement | null;
+
+			if (!this.follower || window.innerWidth <= 1024) {
+				return;
+			}
+
+			this.init();
+		}
+
+		private init(): void {
+			// Track mouse position
+			document.addEventListener('mousemove', this.handleMouseMove.bind(this));
+
+			// Initialize position
+			this.mouseX = window.innerWidth / 2;
+			this.mouseY = window.innerHeight / 2;
+			this.followerX = this.mouseX;
+			this.followerY = this.mouseY;
+			this.innerX = this.mouseX;
+			this.innerY = this.mouseY;
+
+			// Start animation loop
+			this.animate();
+
+			// Setup interactive elements
+			this.setupInteractiveElements();
+
+			// Handle visibility on mouse leave/enter
+			document.addEventListener('mouseleave', () => {
+				if (this.follower) {
+					this.follower.style.opacity = '0';
+				}
+			});
+
+			document.addEventListener('mouseenter', () => {
+				if (this.follower) {
+					this.follower.style.opacity = '1';
+				}
+			});
+		}
+
+		private handleMouseMove(e: MouseEvent): void {
+			this.mouseX = e.clientX;
+			this.mouseY = e.clientY;
+		}
+
+		private animate(): void {
+			// Calculate distance and apply easing
+			const dx = this.mouseX - this.followerX;
+			const dy = this.mouseY - this.followerY;
+
+			// Outer circle (slower)
+			this.followerX += dx * this.OUTER_SMOOTHING;
+			this.followerY += dy * this.OUTER_SMOOTHING;
+
+			// Inner circle (faster for layered effect)
+			const innerDx = this.mouseX - this.innerX;
+			const innerDy = this.mouseY - this.innerY;
+			this.innerX += innerDx * this.INNER_SMOOTHING;
+			this.innerY += innerDy * this.INNER_SMOOTHING;
+
+		// Update positions with subpixel precision
+		// Usiamo left/top per evitare conflitti con transform CSS
+		if (this.follower) {
+			this.follower.style.left = `${this.followerX}px`;
+			this.follower.style.top = `${this.followerY}px`;
+		}
+
+		if (this.inner) {
+			// Inner circle con offset per effetto parallasse
+			const offsetX = this.innerX - this.followerX;
+			const offsetY = this.innerY - this.followerY;
+			this.inner.style.transform = `translate(calc(-50% + ${offsetX}px), calc(-50% + ${offsetY}px))`;
+		}
+
+			// Continue animation loop
+			this.rafId = requestAnimationFrame(() => this.animate());
+		}
+
+		private setupInteractiveElements(): void {
+			const interactiveElements = document.querySelectorAll(
+				'a, button, [role="button"], .magnetic-btn, .magnetic-btn-strong, .cta-primary, .cta-secondary'
+			);
+
+			interactiveElements.forEach((el) => {
+				el.addEventListener('mouseenter', () => this.activate());
+				el.addEventListener('mouseleave', () => this.deactivate());
+			});
+		}
+
+		private activate(): void {
+			if (this.isActive) return;
+			this.isActive = true;
+			this.follower?.classList.add('active');
+		}
+
+		private deactivate(): void {
+			if (!this.isActive) return;
+			this.isActive = false;
+			this.follower?.classList.remove('active');
+		}
+
+		public destroy(): void {
+			if (this.rafId !== null) {
+				cancelAnimationFrame(this.rafId);
+			}
+		}
+	}
+
+	// Initialize cursor follower
+	let cursorFollower: CursorFollower | null = null;
+
+	if (typeof window !== 'undefined' && window.innerWidth > 1024) {
+		cursorFollower = new CursorFollower();
+	}
+
+	// Cleanup on page unload
+	window.addEventListener('beforeunload', () => {
+		cursorFollower?.destroy();
+	});
+</script>
+
+<style>
+	/* ============================================
+   CURSOR FOLLOWER - Ultra Smooth
+   ============================================ */
+
+	.cursor-follower {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 24px;
+		height: 24px;
+		pointer-events: none;
+		z-index: 9999;
+		opacity: 1;
+		transition: opacity 0.3s ease;
+		transform: translate(-50%, -50%);
+		will-change: transform, left, top;
+	}
+
+	.cursor-follower-inner {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(239, 35, 60, 0.25) 0%, rgba(239, 35, 60, 0.1) 100%);
+		transform: translate(-50%, -50%);
+		transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+		will-change: transform;
+	}
+
+	/* Active state - Hover su elementi interattivi */
+	.cursor-follower.active {
+		animation: cursorPulse 1.5s ease-in-out infinite;
+	}
+
+	.cursor-follower.active .cursor-follower-inner {
+		width: 60px;
+		height: 60px;
+		background: radial-gradient(circle, rgba(239, 35, 60, 0.15) 0%, rgba(239, 35, 60, 0.05) 100%);
+		border: 2px solid rgba(239, 35, 60, 0.3);
+	}
+
+	@keyframes cursorPulse {
+		0%,
+		100% {
+			transform: scale(1);
+		}
+
+		50% {
+			transform: scale(1.1);
+		}
+	}
+
+	/* Hide on mobile and tablets */
+	@media (max-width: 1024px) {
+		.cursor-follower {
+			display: none;
+		}
+	}
+
+	/* Hide for users who prefer reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		.cursor-follower {
+			display: none;
+		}
+	}
+</style>
+

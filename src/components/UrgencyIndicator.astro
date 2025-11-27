@@ -1,0 +1,164 @@
+---
+interface Props {
+  current?: number;
+  total?: number;
+  label?: string;
+}
+
+const { current = 70, total = 100, label = 'Box Disponibili' } = Astro.props;
+const percentage = (current / total) * 100;
+---
+
+<div class="urgency-indicator">
+  <div class="urgency-header">
+    <div class="urgency-pulse"></div>
+    <span class="urgency-text">
+      <strong>{current}</strong> su {total}
+      {label}
+    </span>
+  </div>
+  <div class="urgency-bar-container">
+    <div class="urgency-bar-bg">
+      <div class="urgency-bar-fill" style={`width: ${percentage}%`}></div>
+    </div>
+  </div>
+  <p class="urgency-message">⚡ Scorte limitate - Ordina ora prima che finiscano</p>
+</div>
+
+<style>
+  .urgency-indicator {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 222, 89, 0.1);
+    border: 1px solid rgba(255, 222, 89, 0.3);
+    border-radius: 1rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .urgency-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .urgency-pulse {
+    position: relative;
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .urgency-pulse::before,
+  .urgency-pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #ef233c;
+  }
+
+  .urgency-pulse::before {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .urgency-pulse::after {
+    background: #ef233c;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(2.5);
+      opacity: 0;
+    }
+  }
+
+  .urgency-text {
+    font-size: 0.9375rem;
+    color: #2b2d42;
+    font-weight: 500;
+  }
+
+  .urgency-text strong {
+    font-weight: 700;
+    color: #ef233c;
+    font-size: 1.125rem;
+  }
+
+  .urgency-bar-container {
+    width: 100%;
+  }
+
+  .urgency-bar-bg {
+    width: 100%;
+    height: 0.5rem;
+    background: rgba(43, 45, 66, 0.1);
+    border-radius: 1rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .urgency-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef233c 0%, #ff4d63 100%);
+    border-radius: 1rem;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .urgency-bar-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 100%
+    );
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .urgency-message {
+    font-size: 0.875rem;
+    color: rgba(43, 45, 66, 0.7);
+    margin: 0;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  @media (max-width: 640px) {
+    .urgency-indicator {
+      padding: 1rem;
+      gap: 0.5rem;
+    }
+
+    .urgency-text {
+      font-size: 0.875rem;
+    }
+
+    .urgency-text strong {
+      font-size: 1rem;
+    }
+
+    .urgency-message {
+      font-size: 0.8125rem;
+    }
+  }
+</style>

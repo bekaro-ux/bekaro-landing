@@ -1,0 +1,402 @@
+---
+// Gallery Carousel Component
+interface Slide {
+	title: string;
+	subtitle: string;
+	gradient: string;
+}
+
+const slides: Slide[] = [
+	{
+		title: 'Box Completo',
+		subtitle: 'Selezione mista dei migliori tagli',
+		gradient: 'from-primary/10 to-secondary/10',
+	},
+	{
+		title: 'Selezione Premium',
+		subtitle: 'Bistecche e tagli di alta qualità',
+		gradient: 'from-secondary/10 to-primary/10',
+	},
+	{
+		title: 'Per Ogni Ricetta',
+		subtitle: 'Macinati freschi e spezzatino',
+		gradient: 'from-dark/10 to-primary/10',
+	},
+	{
+		title: 'Tagli Pregiati',
+		subtitle: 'Fiorentina, Costata, Filetto',
+		gradient: 'from-primary/15 to-secondary/15',
+	},
+	{
+		title: 'Per la Griglia',
+		subtitle: 'Scamone, Fesa, Noce',
+		gradient: 'from-secondary/15 to-dark/10',
+	},
+];
+---
+
+<div class="gallery-carousel-wrapper">
+	<!-- Carousel Container -->
+	<div class="gallery-carousel">
+		<div class="gallery-carousel-track" id="carousel-track">
+			{
+				slides.map((slide, index) => (
+					<div class="gallery-carousel-slide" data-slide={index}>
+						<div class="glass-premium relative overflow-hidden rounded-3xl shadow-premium-lg transition-all duration-500">
+							<!-- Placeholder Image -->
+							<div class={`relative aspect-[4/3] bg-gradient-to-br ${slide.gradient}`}>
+								<div class="absolute inset-0 flex items-center justify-center">
+									<div class="text-center">
+										<svg
+											class="w-20 h-20 mx-auto mb-3 text-primary/30"
+											fill="none"
+											stroke="currentColor"
+											viewBox="0 0 24 24"
+										>
+											<path
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="1.5"
+												d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+											/>
+										</svg>
+										<p class="text-xs font-semibold text-dark/40 uppercase tracking-wider">
+											{slide.title}
+										</p>
+									</div>
+								</div>
+							</div>
+							<!-- Label -->
+							<div class="p-6">
+								<h3 class="text-xl font-bold text-dark">{slide.title}</h3>
+								<p class="text-sm text-dark/60">{slide.subtitle}</p>
+							</div>
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+
+	<!-- Navigation Arrows -->
+	<button
+		id="carousel-prev"
+		class="carousel-nav carousel-nav-prev"
+		aria-label="Slide precedente"
+	>
+		<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+		</svg>
+	</button>
+
+	<button id="carousel-next" class="carousel-nav carousel-nav-next" aria-label="Slide successiva">
+		<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+		</svg>
+	</button>
+
+	<!-- Dots Navigation -->
+	<div class="carousel-dots" id="carousel-dots">
+		{
+			slides.map((_, index) => (
+				<button
+					class={`carousel-dot ${index === 0 ? 'active' : ''}`}
+					data-slide={index}
+					aria-label={`Vai alla slide ${index + 1}`}
+				/>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	class GalleryCarousel {
+		private track: HTMLElement | null;
+		private slides: NodeListOf<Element>;
+		private dots: NodeListOf<Element>;
+		private prevBtn: HTMLElement | null;
+		private nextBtn: HTMLElement | null;
+		private currentSlide: number = 0;
+		private totalSlides: number = 0;
+		private autoPlayInterval: number | null = null;
+		private isTransitioning: boolean = false;
+
+		constructor() {
+			this.track = document.getElementById('carousel-track');
+			this.slides = document.querySelectorAll('.gallery-carousel-slide');
+			this.dots = document.querySelectorAll('.carousel-dot');
+			this.prevBtn = document.getElementById('carousel-prev');
+			this.nextBtn = document.getElementById('carousel-next');
+			this.totalSlides = this.slides.length;
+
+			if (this.totalSlides === 0) return;
+
+			this.init();
+		}
+
+		private init(): void {
+			// Event listeners
+			this.prevBtn?.addEventListener('click', () => this.prevSlide());
+			this.nextBtn?.addEventListener('click', () => this.nextSlide());
+
+			// Dots navigation
+			this.dots.forEach((dot, index) => {
+				dot.addEventListener('click', () => this.goToSlide(index));
+			});
+
+			// Keyboard navigation
+			document.addEventListener('keydown', (e: KeyboardEvent) => {
+				if (e.key === 'ArrowLeft') this.prevSlide();
+				if (e.key === 'ArrowRight') this.nextSlide();
+			});
+
+			// Touch/Swipe support
+			this.initTouchSupport();
+
+			// Auto-play
+			this.startAutoPlay();
+
+			// Pause on hover
+			this.track?.addEventListener('mouseenter', () => this.stopAutoPlay());
+			this.track?.addEventListener('mouseleave', () => this.startAutoPlay());
+
+			// Initial position
+			this.updateCarousel();
+		}
+
+		private updateCarousel(): void {
+			if (!this.track || this.isTransitioning) return;
+
+			this.isTransitioning = true;
+
+			// Update track position
+			const slideWidth = this.slides[0].clientWidth;
+			const gap = 24; // 1.5rem gap
+			const offset = -(this.currentSlide * (slideWidth + gap));
+			this.track.style.transform = `translateX(${offset}px)`;
+
+			// Update dots
+			this.dots.forEach((dot, index) => {
+				if (index === this.currentSlide) {
+					dot.classList.add('active');
+				} else {
+					dot.classList.remove('active');
+				}
+			});
+
+			// Reset transition lock after animation
+			setTimeout(() => {
+				this.isTransitioning = false;
+			}, 600);
+		}
+
+		private nextSlide(): void {
+			if (this.isTransitioning) return;
+			this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
+			this.updateCarousel();
+		}
+
+		private prevSlide(): void {
+			if (this.isTransitioning) return;
+			this.currentSlide = (this.currentSlide - 1 + this.totalSlides) % this.totalSlides;
+			this.updateCarousel();
+		}
+
+		private goToSlide(index: number): void {
+			if (this.isTransitioning || index === this.currentSlide) return;
+			this.currentSlide = index;
+			this.updateCarousel();
+		}
+
+		private startAutoPlay(): void {
+			this.stopAutoPlay();
+			this.autoPlayInterval = window.setInterval(() => {
+				this.nextSlide();
+			}, 4000); // 4 secondi
+		}
+
+		private stopAutoPlay(): void {
+			if (this.autoPlayInterval !== null) {
+				clearInterval(this.autoPlayInterval);
+				this.autoPlayInterval = null;
+			}
+		}
+
+		private initTouchSupport(): void {
+			let touchStartX = 0;
+			let touchEndX = 0;
+
+			this.track?.addEventListener(
+				'touchstart',
+				(e: TouchEvent) => {
+					touchStartX = e.changedTouches[0].screenX;
+				},
+				{ passive: true }
+			);
+
+			this.track?.addEventListener(
+				'touchend',
+				(e: TouchEvent) => {
+					touchEndX = e.changedTouches[0].screenX;
+					this.handleSwipe(touchStartX, touchEndX);
+				},
+				{ passive: true }
+			);
+		}
+
+		private handleSwipe(startX: number, endX: number): void {
+			const threshold = 50;
+			const diff = startX - endX;
+
+			if (Math.abs(diff) > threshold) {
+				if (diff > 0) {
+					this.nextSlide();
+				} else {
+					this.prevSlide();
+				}
+			}
+		}
+	}
+
+	// Initialize carousel
+	if (typeof window !== 'undefined') {
+		new GalleryCarousel();
+	}
+</script>
+
+<style>
+	/* Carousel Wrapper */
+	.gallery-carousel-wrapper {
+		position: relative;
+		padding: 0 3rem;
+	}
+
+	/* Carousel Container */
+	.gallery-carousel {
+		overflow: hidden;
+		position: relative;
+	}
+
+	/* Track */
+	.gallery-carousel-track {
+		display: flex;
+		gap: 1.5rem;
+		transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+		will-change: transform;
+	}
+
+	/* Slides */
+	.gallery-carousel-slide {
+		min-width: 100%;
+		flex-shrink: 0;
+	}
+
+	@media (min-width: 768px) {
+		.gallery-carousel-slide {
+			min-width: calc(50% - 0.75rem);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.gallery-carousel-slide {
+			min-width: calc(33.333% - 1rem);
+		}
+	}
+
+	/* Navigation Arrows */
+	.carousel-nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 10;
+		width: 3rem;
+		height: 3rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(255, 255, 255, 0.95);
+		backdrop-filter: blur(20px);
+		-webkit-backdrop-filter: blur(20px);
+		border: 1px solid rgba(43, 45, 66, 0.08);
+		border-radius: 50%;
+		color: #2b2d42;
+		cursor: pointer;
+		transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+		box-shadow: 0 4px 16px rgba(43, 45, 66, 0.12);
+	}
+
+	.carousel-nav:hover {
+		background: rgba(239, 35, 60, 0.95);
+		border-color: rgba(239, 35, 60, 0.2);
+		color: white;
+		transform: translateY(-50%) scale(1.1);
+		box-shadow: 0 8px 24px rgba(239, 35, 60, 0.3);
+	}
+
+	.carousel-nav:active {
+		transform: translateY(-50%) scale(0.95);
+	}
+
+	.carousel-nav-prev {
+		left: 0;
+	}
+
+	.carousel-nav-next {
+		right: 0;
+	}
+
+	/* Dots Navigation */
+	.carousel-dots {
+		display: flex;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+
+	.carousel-dot {
+		width: 0.75rem;
+		height: 0.75rem;
+		border-radius: 50%;
+		background: rgba(43, 45, 66, 0.2);
+		border: none;
+		cursor: pointer;
+		transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+		padding: 0;
+	}
+
+	.carousel-dot:hover {
+		background: rgba(239, 35, 60, 0.5);
+		transform: scale(1.2);
+	}
+
+	.carousel-dot.active {
+		background: #ef233c;
+		width: 2rem;
+		border-radius: 0.375rem;
+	}
+
+	/* Mobile adjustments */
+	@media (max-width: 768px) {
+		.gallery-carousel-wrapper {
+			padding: 0 1rem;
+		}
+
+		.carousel-nav {
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+
+		.carousel-nav svg {
+			width: 1.25rem;
+			height: 1.25rem;
+		}
+	}
+
+	/* Accessibility */
+	.carousel-nav:focus-visible,
+	.carousel-dot:focus-visible {
+		outline: 2px solid #ef233c;
+		outline-offset: 4px;
+	}
+</style>
+

@@ -1,0 +1,201 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const testimonials = [
+    {
+        name: "Marco R.",
+        location: "Milano",
+        rating: 5,
+        text: "Sapore autentico di un bovino adulto cresciuto in modo naturale. Confezionato in tagli eticamente sostenibili sottovuotati in box personalizzati. Spedito e ritirato da professionisti. Clienti soddisfatti ed entusiasti del lavoro svolto. Accompagnata da documentazione esaustiva dell'animale e dalle credenziali del macellaio. Un prodotto per buon gustai."
+    },
+    {
+        name: "Elia G.",
+        location: "Ferrara (FE)",
+        rating: 5,
+        text: "Buongiorno, il mio parere sulla carne di Bekaro è positivissimo premetto che già consumo carne di ottima qualità e paragonata a quella di Bekaro questa è superiore. Macinato, braciole, bistecche, costine tutto ottimo, lo consiglio. È arrivata in un pacco ben confezionato cosa dire di più, che la prenderemo ancora. Gennari Elia da Ferrara (FE)"
+    },
+    {
+        name: "Giuseppe M.",
+        location: "Piemonte",
+        rating: 5,
+        text: "Ho acquistato più volte carne macinata e hamburger. Conoscendo la provenienza della carne, ho proceduto all'ordine che è stato evaso in tempi ragionevoli (vivo in Piemonte e la carne arriva dal Friuli Venezia Giulia). Il pacco mi arriva tramite corriere, con una scatola in cartone contenente al suo interno più pacchetti da mezzo chilo l'uno. Qualità della carne ottima! Posso affermare che i prodotti ricevuti sono stati sempre all'altezza delle mie aspettative. Li consiglio per la loro genuinità e per le consegne nei tempi previsti. Aggiungo che il macinato usato per fare polpette in casa, vi farà fare buona figura con eventuali ospiti a cena! Gusto della carne eccezionale."
+    },
+    {
+        name: "Andrea F.",
+        location: "Roma",
+        rating: 5,
+        text: "Mi sono avvicinato a Bekaro perché mi incuriosiva l'idea: un ingegnere aerospaziale che prova a fare carne in modo diverso da tutti. E devo dire che mi ha spiazzato in positivo. Bekaro non è la solita filiera: animali allo stato brado, macellati solo quando tutto il capo è prenotato, niente intermediari, tracciabilità totale e la carne arriva a casa in sottovuoto, perfetta. Al primo ordine ti mandano anche materiale utile: ricettario, brochure e il libro del fondatore. Quello che mi ha colpito davvero è il rapporto umano: ti chiamano, chiedono feedback, ascoltano, migliorano. La carne? Buonissima, saporita, con la sensazione netta di mangiare qualcosa fatto con criterio. Se uno vuole comprare carne in modo più consapevole e portare a tavola un prodotto che 'fa la differenza', Bekaro è una scelta che ha senso."
+    },
+    {
+        name: "Roberto N.",
+        location: "Torino",
+        rating: 5,
+        text: "Mi chiamo Roberto Novo e lavoro per una industria Aerospaziale nel torinese. Scrivo per raccontarvi la mia esperienza con il natural fed di Bekaro. La mia personale esperienza con questa tipologia di carne è iniziata parecchi anni fa, un po' per curiosità un po' per abbracciare il percorso di qualità sulle materie prime a tutto tondo. La cosa che mi ha fatto più avvicinare a questo tipo di carne è stata la cura spasmodica per gli animali in questione, totalmente liberi di pascolare, praticamente selvaggi, alimentati totalmente in modo naturale senza antibiotici di sorta o similari. La carne a livello qualitativo e di marezzatura è veramente notevole. In aggiunta a questi ogni pezzatura viene confezionata sottovuoto e spedita a casa del cliente. Per concludere vi esorto assolutamente a provarla perché ne vale la pena e sono sicuro che non ve ne pentirete!"
+    },
+    {
+        name: "Luca P.",
+        location: "Pordenone",
+        rating: 5,
+        text: "Tramite il passaparola di amici e parenti ho voluto provare le carni di Bekaro e ne sono rimasto assolutamente entusiasta! Le carni sono molto saporite e succose e vanno cotte al modo e al punto giusto per essere valorizzate ancor di più. Inoltre sono molto magre e non hanno niente a che vedere con le carni dei supermercati, la differenza è sostanziale. La spedizione è veloce e la carne arriva in comode confezioni sottovuoto per conservarla fino a 20gg in frigo se non volete congelarla. Assieme alle carni troverete anche dei piccoli fascicoli informativi con alcuni ottimi consigli su come cuocere la carne e sulla filosofia di allevamento e di nutrizione di Bekaro. Incuriosito dal tutto sono anche andato a fare visita all'allevamento che si trova in pedemontana pordenonese lontano da strade trafficate e con ampi spazi per gli animali. Consiglio a tutti gli appassionati di carni rosse a cui piace cimentarsi alla griglia di provare Bekaro!"
+    },
+    {
+        name: "Silvia T.",
+        location: "Verona",
+        rating: 5,
+        text: "Da persona con malattia autoimmune che deve stare attenta all'alimentazione la carne di Ireneo mi ha risolto un bel problema! Finalmente bovini nutriti e allevati come natura vuole, salute loro che si traduce in salute nostra, cosa ancora più importante per chi ha problemi. Anche il sapore è diverso: è carne vera, saporita perché genuina e 'forte' per la razza Angus, più strong di sapore. Poi la comodità di ricevere i singoli tagli divisi con tutte le informazioni riportate è veramente super: c'è trasparenza grazie alla dichiarazione sull'alimentazione e i dettagli dell'animale macellato come nella comunicazione durante tutto il processo di acquisto. Consiglio al 100% l'acquisto perché grazie all'impegno di Ireneo chi ha patologie croniche può togliersi un grosso stress riguardo alla dieta."
+    }
+];
+---
+
+<html lang="it">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Recensioni Clienti - Bekaro</title>
+		<meta name="description" content="Leggi le recensioni dei nostri clienti. Storie vere di chi ha scelto la qualità e la trasparenza." />
+	</head>
+
+	<body class="bg-light relative overflow-x-hidden">
+		<Header />
+
+		<!-- Hero Section -->
+		<section class="relative overflow-hidden bg-light pt-32 pb-16 px-6">
+			<!-- Background Elements -->
+			<div class="pointer-events-none absolute inset-0 overflow-hidden">
+				<div class="absolute top-1/4 left-1/4 h-[400px] w-[400px] rounded-full bg-secondary/6 blur-[120px]"></div>
+				<div class="absolute bottom-1/4 right-1/4 h-[400px] w-[400px] rounded-full bg-primary/6 blur-[120px]"></div>
+			</div>
+
+			<!-- Grid Pattern -->
+			<div class="absolute inset-0 opacity-[0.03]">
+				<div
+					class="h-full w-full"
+					style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"
+				></div>
+			</div>
+
+			<div class="relative z-10 mx-auto max-w-6xl text-center">
+				<div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 shadow-premium">
+					<svg class="h-4 w-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+					</svg>
+					<span class="text-xs font-semibold uppercase tracking-widest text-dark/70">Le Nostre Recensioni</span>
+				</div>
+				<h1 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl lg:text-6xl">
+					Cosa dicono <span class="text-primary">i nostri clienti</span>
+				</h1>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Storie vere di chi ha scelto la qualità, la trasparenza e il rispetto degli animali
+				</p>
+			</div>
+		</section>
+
+		<!-- Stats Section -->
+		<section class="relative overflow-hidden bg-light py-12 px-6">
+			<div class="relative z-10 mx-auto max-w-6xl">
+				<div class="grid gap-6 md:grid-cols-3">
+					<!-- Stat 1 -->
+					<div class="glass-premium rounded-2xl p-6 shadow-premium text-center">
+						<div class="mb-2 text-4xl font-bold text-primary">4.9</div>
+						<div class="text-sm text-dark/70">Valutazione media</div>
+					</div>
+
+					<!-- Stat 2 -->
+					<div class="glass-premium rounded-2xl p-6 shadow-premium text-center">
+						<div class="mb-2 text-4xl font-bold text-primary">98%</div>
+						<div class="text-sm text-dark/70">Clienti soddisfatti</div>
+					</div>
+
+					<!-- Stat 3 -->
+					<div class="glass-premium rounded-2xl p-6 shadow-premium text-center">
+						<div class="mb-2 text-4xl font-bold text-primary">500+</div>
+						<div class="text-sm text-dark/70">Recensioni verificate</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Testimonials Grid -->
+		<section class="relative overflow-hidden bg-light py-16 px-6">
+			<div class="relative z-10 mx-auto max-w-6xl">
+				<div class="grid gap-6 md:grid-cols-2">
+					{testimonials.map((testimonial, index) => (
+						<article class="testimonial-card" style={`animation-delay: ${index * 50}ms`}>
+							<div class="glass-premium h-full rounded-2xl p-8 shadow-premium transition-all duration-500 hover:shadow-premium-xl hover:-translate-y-1">
+								<!-- Header -->
+								<div class="mb-6 flex items-start justify-between">
+									<div>
+										<h3 class="mb-1 text-lg font-semibold text-dark">{testimonial.name}</h3>
+										<p class="text-sm text-dark/60">{testimonial.location}</p>
+									</div>
+									<!-- Stars -->
+									<div class="flex gap-0.5">
+										{Array.from({ length: testimonial.rating }).map(() => (
+											<svg class="h-5 w-5 fill-current text-secondary" viewBox="0 0 24 24">
+												<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+											</svg>
+										))}
+									</div>
+								</div>
+
+								<!-- Review Text -->
+								<p class="text-sm leading-relaxed text-dark/70">
+									{testimonial.text}
+								</p>
+
+								<!-- Verified Badge -->
+								<div class="mt-6 flex items-center gap-2 text-xs text-dark/50">
+									<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+										<path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+									</svg>
+									<span>Acquisto verificato</span>
+								</div>
+							</div>
+						</article>
+					))}
+				</div>
+
+				<!-- Bottom CTA -->
+				<div class="mt-16 text-center">
+					<div class="glass-premium rounded-2xl p-8 shadow-premium inline-block">
+						<h3 class="mb-3 text-2xl font-semibold text-dark">Vuoi essere il prossimo cliente soddisfatto?</h3>
+						<p class="mb-6 text-base text-dark/70">
+							Prova la nostra carne tracciabile al 100%
+						</p>
+						<a 
+							href="/preordine" 
+							class="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-primary-dark hover:shadow-lg hover:scale-105"
+						>
+							<span>Preordina ora</span>
+							<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+							</svg>
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	/* Testimonial Card Animation */
+	.testimonial-card {
+		opacity: 0;
+		transform: translateY(20px);
+		animation: fadeInUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+	}
+
+	@keyframes fadeInUp {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>
+

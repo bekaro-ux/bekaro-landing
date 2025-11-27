@@ -1,0 +1,514 @@
+---
+// La Carne Bekaro - 3 Sezioni Separate con Coerenza Visiva
+---
+
+<!-- Sezione 1: Qualità che parla da sé (Gallery) -->
+<section id="qualita" class="relative overflow-hidden bg-light py-20 px-6">
+	<!-- Subtle Background -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden">
+		<div class="absolute top-1/4 right-1/4 h-[400px] w-[400px] rounded-full bg-primary/6 blur-[100px]"></div>
+	</div>
+
+	<!-- Grid Pattern -->
+	<div class="absolute inset-0 opacity-[0.03]">
+		<div
+			class="h-full w-full"
+			style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"
+		></div>
+	</div>
+
+	<div class="relative z-10 mx-auto max-w-6xl">
+		<!-- Header -->
+		<div class="mb-16 text-center">
+			<div class="animate-fade-in-up mb-8 opacity-0 delay-100">
+				<h2 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl">
+					Qualità che parla da sé
+				</h2>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Tagli selezionati, maturazione perfetta, sapore <span class="font-medium text-dark">autentico</span>. Ogni box racconta una storia di rispetto e qualità.
+				</p>
+			</div>
+		</div>
+
+		<!-- Gallery Carousel -->
+		<div class="animate-fade-in-up opacity-0 delay-200">
+			<div class="gallery-container relative">
+				<!-- Carousel Wrapper -->
+				<div class="gallery-wrapper relative overflow-hidden rounded-2xl shadow-premium-xl">
+					<!-- Slides -->
+					<div class="gallery-slides relative h-[400px] md:h-[500px]">
+						<!-- Slide 1 -->
+						<div class="gallery-slide active absolute inset-0">
+							<img 
+								src="/hero-cattle.png" 
+								alt="Allevamento al Pascolo" 
+								class="h-full w-full object-cover"
+							/>
+							<div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent"></div>
+							<div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+								<h3 class="mb-2 text-2xl font-semibold text-white md:text-3xl">Allevamento al Pascolo</h3>
+								<p class="text-sm text-white/80 md:text-base">Gli animali vivono all'aperto, si muovono liberamente e seguono il ritmo della natura, non quello del mercato.</p>
+							</div>
+						</div>
+
+						<!-- Slide 2 -->
+						<div class="gallery-slide absolute inset-0">
+							<img 
+								src="/hero-cattle.png" 
+								alt="Alimentazione Naturale" 
+								class="h-full w-full object-cover"
+							/>
+							<div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent"></div>
+							<div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+								<h3 class="mb-2 text-2xl font-semibold text-white md:text-3xl">Alimentazione Naturale (Real Natural Fed)</h3>
+								<p class="text-sm text-white/80 md:text-base">Erba e foraggi: niente mangimi industriali spinti, niente cereali per "fare peso". Solo ciò che un ruminante dovrebbe mangiare davvero.</p>
+							</div>
+						</div>
+
+						<!-- Slide 3 -->
+						<div class="gallery-slide absolute inset-0">
+							<img 
+								src="/hero-cattle.png" 
+								alt="Rispetto Radicale per l'Animale" 
+								class="h-full w-full object-cover"
+							/>
+							<div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent"></div>
+							<div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+								<h3 class="mb-2 text-2xl font-semibold text-white md:text-3xl">Rispetto Radicale per l'Animale</h3>
+								<p class="text-sm text-white/80 md:text-base">Zero allevamento intensivo. Zero stabulazione forzata. Zero compromessi sul benessere.</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Navigation Arrows -->
+					<button class="gallery-prev absolute left-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm shadow-lg transition-all hover:bg-white hover:scale-110">
+						<svg class="h-5 w-5 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+						</svg>
+					</button>
+					<button class="gallery-next absolute right-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm shadow-lg transition-all hover:bg-white hover:scale-110">
+						<svg class="h-5 w-5 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+						</svg>
+					</button>
+				</div>
+
+				<!-- Progress Dots -->
+				<div class="mt-6 flex items-center justify-center gap-2">
+					<div class="gallery-dot-container relative h-1 w-12 overflow-hidden rounded-full bg-dark/10 cursor-pointer">
+						<div class="gallery-progress absolute left-0 top-0 h-full w-0 rounded-full bg-primary transition-all"></div>
+					</div>
+					<div class="gallery-dot-container relative h-1 w-12 overflow-hidden rounded-full bg-dark/10 cursor-pointer">
+						<div class="gallery-progress absolute left-0 top-0 h-full w-0 rounded-full bg-primary transition-all"></div>
+					</div>
+					<div class="gallery-dot-container relative h-1 w-12 overflow-hidden rounded-full bg-dark/10 cursor-pointer">
+						<div class="gallery-progress absolute left-0 top-0 h-full w-0 rounded-full bg-primary transition-all"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Sezione 2: I Nostri Tagli -->
+<section id="tagli" class="relative overflow-hidden bg-light py-20 px-6">
+	<!-- Subtle Background -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden">
+		<div class="absolute bottom-1/4 left-1/4 h-[400px] w-[400px] rounded-full bg-secondary/5 blur-[100px]"></div>
+	</div>
+
+	<!-- Grid Pattern -->
+	<div class="absolute inset-0 opacity-[0.03]">
+		<div
+			class="h-full w-full"
+			style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"
+		></div>
+	</div>
+
+	<div class="relative z-10 mx-auto max-w-6xl">
+		<!-- Header -->
+		<div class="mb-16 text-center">
+			<div class="animate-fade-in-up mb-8 opacity-0 delay-100">
+				<h2 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl">
+					I nostri tagli
+				</h2>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Ogni taglio è selezionato, maturato e preparato con cura maniacale
+				</p>
+			</div>
+		</div>
+
+		<!-- Tagli Grid -->
+		<div class="animate-fade-in-up grid gap-4 opacity-0 delay-200 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+			<!-- Taglio 1 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Filetto</span>
+				</div>
+			</div>
+
+			<!-- Taglio 2 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Costate</span>
+				</div>
+			</div>
+
+			<!-- Taglio 3 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Fettine Sceltissime</span>
+				</div>
+			</div>
+
+			<!-- Taglio 4 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Straeca</span>
+				</div>
+			</div>
+
+			<!-- Taglio 5 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Tagliata</span>
+				</div>
+			</div>
+
+			<!-- Taglio 6 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Picanha</span>
+				</div>
+			</div>
+
+			<!-- Taglio 7 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Arrosto</span>
+				</div>
+			</div>
+
+			<!-- Taglio 8 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Brasato</span>
+				</div>
+			</div>
+
+			<!-- Taglio 9 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Muscolo</span>
+				</div>
+			</div>
+
+			<!-- Taglio 10 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Spezzatino</span>
+				</div>
+			</div>
+
+			<!-- Taglio 11 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Bollito</span>
+				</div>
+			</div>
+
+			<!-- Taglio 12 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Macinato</span>
+				</div>
+			</div>
+
+			<!-- Taglio 13 -->
+			<div class="glass-premium-light rounded-xl p-4 shadow-premium transition-all hover:shadow-premium-lg hover:-translate-y-0.5">
+				<div class="flex items-center gap-3">
+					<div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+						<svg class="h-4 w-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<span class="text-sm font-semibold text-dark">Hamburger</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Sezione 3: Cosa Ricevi nel Box -->
+<section id="box" class="relative overflow-hidden bg-light py-20 px-6">
+	<!-- Subtle Background -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden">
+		<div class="absolute top-1/4 right-1/4 h-[400px] w-[400px] rounded-full bg-primary/6 blur-[100px]"></div>
+	</div>
+
+	<!-- Grid Pattern -->
+	<div class="absolute inset-0 opacity-[0.03]">
+		<div
+			class="h-full w-full"
+			style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"
+		></div>
+	</div>
+
+	<div class="relative z-10 mx-auto max-w-6xl">
+		<!-- Header -->
+		<div class="mb-16 text-center">
+			<div class="animate-fade-in-up mb-8 opacity-0 delay-100">
+				<h2 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl">
+					Cosa ricevi nel box
+				</h2>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Ogni ordine include tutto ciò che serve per un'esperienza completa
+				</p>
+			</div>
+		</div>
+
+		<!-- Features Grid -->
+		<div class="animate-fade-in-up opacity-0 delay-200">
+			<div class="glass-premium rounded-2xl p-8 shadow-premium-xl md:p-12">
+				<div class="grid gap-6 md:grid-cols-2">
+					<!-- Feature 1 -->
+					<div class="flex items-start gap-4 rounded-xl bg-light/50 p-6">
+						<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+							<svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+							</svg>
+						</div>
+						<div>
+							<h4 class="mb-2 font-semibold text-dark">Carne Selezionata</h4>
+							<p class="text-sm leading-relaxed text-dark/70">Selezione proporzionata di 13 tagli diversi, confezionati sottovuoto</p>
+						</div>
+					</div>
+
+					<!-- Feature 2 -->
+					<div class="flex items-start gap-4 rounded-xl bg-light/50 p-6">
+						<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-secondary/15">
+							<svg class="h-6 w-6 text-secondary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+							</svg>
+						</div>
+						<div>
+							<h4 class="mb-2 font-semibold text-dark">Scheda Tracciabilità</h4>
+							<p class="text-sm leading-relaxed text-dark/70">Documento completo con storia dell'animale, allevamento e lavorazione</p>
+						</div>
+					</div>
+
+					<!-- Feature 3 -->
+					<div class="flex items-start gap-4 rounded-xl bg-light/50 p-6">
+						<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-dark/10">
+							<svg class="h-6 w-6 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+							</svg>
+						</div>
+						<div>
+							<h4 class="mb-2 font-semibold text-dark">Guida alla Cottura</h4>
+							<p class="text-sm leading-relaxed text-dark/70">Ricette e consigli per valorizzare ogni taglio al meglio</p>
+						</div>
+					</div>
+
+					<!-- Feature 4 -->
+					<div class="flex items-start gap-4 rounded-xl bg-light/50 p-6">
+						<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+							<svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+							</svg>
+						</div>
+						<div>
+							<h4 class="mb-2 font-semibold text-dark">Packaging Termico</h4>
+							<p class="text-sm leading-relaxed text-dark/70">Box refrigerato per mantenere la catena del freddo durante il trasporto</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	// Gallery Carousel Logic
+	let currentSlide = 0;
+	const slides = document.querySelectorAll('.gallery-slide') as NodeListOf<HTMLElement>;
+	const progressBars = document.querySelectorAll('.gallery-progress') as NodeListOf<HTMLElement>;
+	const dotContainers = document.querySelectorAll('.gallery-dot-container') as NodeListOf<HTMLElement>;
+	const prevBtn = document.querySelector('.gallery-prev');
+	const nextBtn = document.querySelector('.gallery-next');
+	const autoPlayDuration = 5000;
+	let autoPlayInterval: number;
+	let progressInterval: number;
+
+	function showSlide(index: number) {
+		slides.forEach(slide => slide.classList.remove('active'));
+		progressBars.forEach((bar, i) => {
+			if (i === index) {
+				bar.style.width = '0%';
+			} else if (i < index) {
+				bar.style.width = '100%';
+			} else {
+				bar.style.width = '0%';
+			}
+		});
+
+		if (slides[index]) {
+			slides[index].classList.add('active');
+		}
+
+		currentSlide = index;
+		startProgress();
+	}
+
+	function nextSlide() {
+		const next = (currentSlide + 1) % slides.length;
+		showSlide(next);
+	}
+
+	function prevSlide() {
+		const prev = (currentSlide - 1 + slides.length) % slides.length;
+		showSlide(prev);
+	}
+
+	function startProgress() {
+		if (progressInterval) {
+			clearInterval(progressInterval);
+		}
+
+		let progress = 0;
+		const increment = 100 / (autoPlayDuration / 50);
+
+		progressInterval = window.setInterval(() => {
+			progress += increment;
+			if (progressBars[currentSlide]) {
+				progressBars[currentSlide].style.width = `${Math.min(progress, 100)}%`;
+			}
+			if (progress >= 100) {
+				clearInterval(progressInterval);
+			}
+		}, 50);
+	}
+
+	function startAutoPlay() {
+		if (autoPlayInterval) {
+			clearInterval(autoPlayInterval);
+		}
+		autoPlayInterval = window.setInterval(nextSlide, autoPlayDuration);
+	}
+
+	function stopAutoPlay() {
+		if (autoPlayInterval) {
+			clearInterval(autoPlayInterval);
+		}
+		if (progressInterval) {
+			clearInterval(progressInterval);
+		}
+	}
+
+	prevBtn?.addEventListener('click', () => {
+		stopAutoPlay();
+		prevSlide();
+		startAutoPlay();
+	});
+
+	nextBtn?.addEventListener('click', () => {
+		stopAutoPlay();
+		nextSlide();
+		startAutoPlay();
+	});
+
+	dotContainers.forEach((dot, index) => {
+		dot.addEventListener('click', () => {
+			stopAutoPlay();
+			showSlide(index);
+			startAutoPlay();
+		});
+	});
+
+	showSlide(0);
+	startAutoPlay();
+
+	const galleryWrapper = document.querySelector('.gallery-wrapper');
+	galleryWrapper?.addEventListener('mouseenter', stopAutoPlay);
+	galleryWrapper?.addEventListener('mouseleave', () => {
+		startAutoPlay();
+		startProgress();
+	});
+</script>
+
+<style>
+	.gallery-slide {
+		opacity: 0;
+		transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+		pointer-events: none;
+	}
+
+	.gallery-slide.active {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.gallery-progress {
+		transition: width 0.05s linear;
+	}
+</style>

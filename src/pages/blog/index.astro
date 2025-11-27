@@ -1,0 +1,190 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const articles = [
+    {
+        slug: "mangi-filosofia-chi-alleva",
+        title: "Mangi la filosofia di chi alleva",
+        excerpt: "Perché dietro ogni bistecca Bekaro ci sono valori, scelte e un'idea molto precisa di mondo.",
+        date: "15 Nov 2024",
+        readTime: "5 min",
+        category: "Filosofia"
+    },
+    {
+        slug: "allevamento-intensivo-scelta-prezzo",
+        title: "Allevamento intensivo: quando il cibo diventa industriale",
+        excerpt: "Come siamo passati dalla fattoria alla fabbrica, e cosa significa davvero per la carne che mangi.",
+        date: "12 Nov 2024",
+        readTime: "4 min",
+        category: "Allevamento"
+    },
+    {
+        slug: "biologico-non-basta",
+        title: "Il BIO non è la risposta (da solo)",
+        excerpt: "Perché l'etichetta 'biologica' da sola non garantisce quello che credi.",
+        date: "8 Nov 2024",
+        readTime: "6 min",
+        category: "Qualità"
+    },
+    {
+        slug: "natural-fed-oltre-nonno",
+        title: "Natural Fed: oltre la nostalgia del 'come una volta'",
+        excerpt: "Perché non basta dire 'lo faceva il nonno' per avere carne davvero diversa.",
+        date: "5 Nov 2024",
+        readTime: "6 min",
+        category: "Alimentazione"
+    },
+    {
+        slug: "carne-salute-oltre-calorie",
+        title: "Carne: il problema non è 'se la mangi', ma quale carne mangi",
+        excerpt: "Dai paradossi calorici alla qualità reale del prodotto.",
+        date: "2 Nov 2024",
+        readTime: "5 min",
+        category: "Salute"
+    },
+    {
+        slug: "leggere-etichetta-carne",
+        title: "Etichette della carne: guida pratica al colpo d'occhio",
+        excerpt: "Le 5 cose da guardare sempre prima di mettere un pezzo di carne nel carrello.",
+        date: "29 Ott 2024",
+        readTime: "6 min",
+        category: "Guida"
+    },
+    {
+        slug: "allevare-aperto-pascolo",
+        title: "Allevare all'aperto non è 'lasciarli fuori ogni tanto'",
+        excerpt: "Cosa vuol dire davvero pascolo, appezzamenti frazionati e razze scelte per stare fuori.",
+        date: "25 Ott 2024",
+        readTime: "5 min",
+        category: "Allevamento"
+    },
+    {
+        slug: "frollatura-tagli-sottovuoto",
+        title: "Dal campo al sottovuoto: il viaggio della carne Bekaro",
+        excerpt: "Frollatura, confezionamento e tagli spiegati senza giri di parole.",
+        date: "20 Ott 2024",
+        readTime: "5 min",
+        category: "Lavorazione"
+    },
+    {
+        slug: "valori-nel-piatto",
+        title: "Io credo nei valori (e si sentono nel piatto)",
+        excerpt: "Perché la carne Bekaro è il risultato di un certo modo di vedere il lavoro, le persone e il futuro.",
+        date: "15 Ott 2024",
+        readTime: "5 min",
+        category: "Filosofia"
+    }
+];
+---
+
+<html lang="it">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Blog - Bekaro | Storie di Qualità</title>
+		<meta name="description" content="Approfondimenti su allevamento, tracciabilità e vera qualità della carne." />
+	</head>
+
+	<body class="bg-light relative overflow-x-hidden">
+		<Header />
+
+		<!-- Hero Section -->
+		<section class="relative overflow-hidden bg-light pt-32 pb-16 px-6">
+			<!-- Background Elements -->
+			<div class="pointer-events-none absolute inset-0 overflow-hidden">
+				<div class="absolute top-1/4 left-1/4 h-[400px] w-[400px] rounded-full bg-primary/8 blur-[120px]"></div>
+				<div class="absolute bottom-1/4 right-1/4 h-[400px] w-[400px] rounded-full bg-secondary/6 blur-[120px]"></div>
+			</div>
+
+			<!-- Grid Pattern -->
+			<div class="absolute inset-0 opacity-[0.03]">
+				<div
+					class="h-full w-full"
+					style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"
+				></div>
+			</div>
+
+			<div class="relative z-10 mx-auto max-w-6xl text-center">
+				<div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 shadow-premium">
+					<svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+					</svg>
+					<span class="text-xs font-semibold uppercase tracking-widest text-dark/70">Il Nostro Blog</span>
+				</div>
+				<h1 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl">
+					Storie di <span class="text-primary">qualità</span>
+				</h1>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Tutto quello che devi sapere su allevamento etico, tracciabilità e vera qualità della carne
+				</p>
+			</div>
+		</section>
+
+		<!-- Articles Grid -->
+		<section class="relative overflow-hidden bg-light py-16 px-6">
+			<div class="relative z-10 mx-auto max-w-6xl">
+				<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+					{articles.map((article, index) => (
+						<article class="blog-card group" style={`animation-delay: ${index * 50}ms`}>
+							<a href={`/blog/${article.slug}`} class="block h-full">
+								<div class="glass-premium h-full rounded-2xl p-8 shadow-premium transition-all duration-500 hover:shadow-premium-xl hover:-translate-y-1">
+									<!-- Category Badge -->
+									<div class="mb-4 inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+										{article.category}
+									</div>
+
+									<!-- Meta -->
+									<div class="mb-3 flex items-center gap-3 text-xs text-dark/60">
+										<time datetime={article.date}>{article.date}</time>
+										<span class="text-dark/30">•</span>
+										<span>{article.readTime} lettura</span>
+									</div>
+
+									<!-- Title -->
+									<h3 class="mb-3 text-xl font-semibold text-dark transition-colors duration-300 group-hover:text-primary">
+										{article.title}
+									</h3>
+
+									<!-- Excerpt -->
+									<p class="mb-6 text-sm leading-relaxed text-dark/70">
+										{article.excerpt}
+									</p>
+
+									<!-- Read More Link -->
+									<div class="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all duration-300 group-hover:gap-3">
+										<span>Leggi l'articolo</span>
+										<svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+										</svg>
+									</div>
+								</div>
+							</a>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	/* Blog Card Animation */
+	.blog-card {
+		opacity: 0;
+		transform: translateY(20px);
+		animation: fadeInUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+	}
+
+	@keyframes fadeInUp {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>
+

@@ -1,0 +1,224 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<html lang="it">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Metodi di Pagamento | Bekaro</title>
+		<meta name="description" content="Scopri i metodi di pagamento sicuri: pre-autorizzazione carta o bonifico bancario. Massima flessibilità e sicurezza." />
+	</head>
+
+	<body class="bg-light relative overflow-x-hidden">
+		<Header />
+
+		<!-- Hero Section -->
+		<section class="relative overflow-hidden bg-light pt-32 pb-16 px-6">
+			<div class="pointer-events-none absolute inset-0 overflow-hidden">
+				<div class="absolute top-1/4 left-1/4 h-[400px] w-[400px] rounded-full bg-primary/6 blur-[120px]"></div>
+			</div>
+
+			<div class="absolute inset-0 opacity-[0.03]">
+				<div class="h-full w-full" style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"></div>
+			</div>
+
+			<div class="relative z-10 mx-auto max-w-4xl text-center">
+				<div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 shadow-premium">
+					<svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+					</svg>
+					<span class="text-xs font-semibold uppercase tracking-widest text-dark/70">Pagamenti</span>
+				</div>
+				<h1 class="mb-4 text-4xl tracking-tight text-dark md:text-5xl lg:text-6xl">
+					Metodi di pagamento
+				</h1>
+				<p class="mx-auto max-w-2xl text-base leading-relaxed text-dark/70">
+					Scegli il metodo più comodo per te: <span class="font-medium text-dark">massima flessibilità, zero rischi</span>
+				</p>
+			</div>
+		</section>
+
+		<!-- Payment Methods -->
+		<section class="relative overflow-hidden bg-light py-16 px-6">
+			<div class="relative z-10 mx-auto max-w-6xl">
+				<div class="grid gap-8 md:grid-cols-2 mb-12">
+					<!-- Metodo 1: Pre-autorizzazione -->
+					<div class="glass-premium rounded-2xl p-8 shadow-premium">
+						<div class="mb-6">
+							<div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+								<svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+								</svg>
+							</div>
+							<h2 class="mb-2 text-2xl font-semibold text-dark">Pre-autorizzazione carta</h2>
+							<p class="text-sm text-primary font-semibold">Consigliato</p>
+						</div>
+
+						<p class="mb-6 text-sm leading-relaxed text-dark/70">
+							Il metodo più sicuro e flessibile. Autorizzi l'importo ma <strong>il pagamento viene addebitato solo alla spedizione della merce</strong>.
+						</p>
+
+						<div class="space-y-4 mb-6">
+							<div class="flex items-start gap-3">
+								<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								<p class="text-sm text-dark/70">Accettiamo <strong>carte di credito, carte di debito e PayPal</strong></p>
+							</div>
+							<div class="flex items-start gap-3">
+								<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								<p class="text-sm text-dark/70"><strong>Nessun addebito immediato:</strong> i soldi rimangono sul tuo conto fino alla spedizione</p>
+							</div>
+							<div class="flex items-start gap-3">
+								<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								<p class="text-sm text-dark/70"><strong>Annullamento gratuito:</strong> puoi annullare fino al raggiungimento del lotto (250kg)</p>
+							</div>
+							<div class="flex items-start gap-3">
+								<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								<p class="text-sm text-dark/70"><strong>Sicurezza totale:</strong> transazioni protette da crittografia SSL</p>
+							</div>
+						</div>
+
+						<div class="rounded-xl bg-primary/5 border border-primary/20 p-4">
+							<p class="text-xs leading-relaxed text-dark/70">
+								<strong class="text-dark">Come funziona:</strong> Al momento del pre-ordine, autorizzi l'importo sulla tua carta. L'addebito effettivo avviene solo quando la merce viene preparata per la spedizione. Dopo la conferma del lotto, l'annullamento è possibile solo contattando il servizio clienti.
+							</p>
+						</div>
+					</div>
+
+					<!-- Metodo 2: Bonifico -->
+					<div class="glass-premium rounded-2xl p-8 shadow-premium">
+						<div class="mb-6">
+							<div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-secondary/15 text-secondary-dark">
+								<svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+								</svg>
+							</div>
+							<h2 class="mb-2 text-2xl font-semibold text-dark">Bonifico bancario</h2>
+							<p class="text-sm text-secondary-dark font-semibold">Pagamento posticipato</p>
+						</div>
+
+						<p class="mb-6 text-sm leading-relaxed text-dark/70">
+							Ricevi la merce e <strong>paghi entro 15 giorni dalla consegna</strong> con bonifico bancario. Massima comodità.
+						</p>
+
+						<div class="space-y-4 mb-6">
+							<div class="flex items-start gap-3">
+								<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								<p class="text-sm text-dark/70"><strong>Zero anticipi:</strong> nessun pagamento prima di ricevere e verificare la merce</p>
+							</div>
+							<div class="flex items-start gap-3">
+								<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								<p class="text-sm text-dark/70"><strong>15 giorni per pagare:</strong> tempo sufficiente per verificare qualità e quantità</p>
+							</div>
+							<div class="flex items-start gap-3">
+								<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								<p class="text-sm text-dark/70"><strong>Coordinate bancarie incluse:</strong> riceverai tutti i dettagli con la merce</p>
+							</div>
+							<div class="flex items-start gap-3">
+								<svg class="h-5 w-5 flex-shrink-0 text-primary mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+								</svg>
+								<p class="text-sm text-dark/70"><strong>Codice CIG incluso:</strong> per facilitare il pagamento</p>
+							</div>
+						</div>
+
+						<div class="rounded-xl bg-secondary/10 border border-secondary/30 p-4">
+							<p class="text-xs leading-relaxed text-dark/70">
+								<strong class="text-dark">Importante:</strong> Scegliendo questa opzione, accetti le condizioni che ti vincolano al pagamento. Il bonifico deve essere effettuato entro 15 giorni dalla data di consegna indicata sul documento di trasporto.
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Sicurezza e Garanzie -->
+				<div class="glass-premium rounded-2xl p-8 shadow-premium mb-12">
+					<h2 class="mb-6 text-2xl font-semibold text-dark">Sicurezza e garanzie</h2>
+					
+					<div class="grid gap-6 md:grid-cols-3">
+						<div>
+							<div class="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+								<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+								</svg>
+							</div>
+							<h3 class="mb-2 font-semibold text-dark">Transazioni sicure</h3>
+							<p class="text-sm text-dark/70">Tutte le transazioni sono protette da crittografia SSL a 256 bit</p>
+						</div>
+
+						<div>
+							<div class="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+								<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+								</svg>
+							</div>
+							<h3 class="mb-2 font-semibold text-dark">Dati protetti</h3>
+							<p class="text-sm text-dark/70">Non memorizziamo i dati della tua carta. Gestiamo tutto tramite gateway certificati</p>
+						</div>
+
+						<div>
+							<div class="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+								<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+								</svg>
+							</div>
+							<h3 class="mb-2 font-semibold text-dark">Gateway certificati</h3>
+							<p class="text-sm text-dark/70">Utilizziamo solo provider di pagamento certificati PCI-DSS</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- FAQ Pagamenti -->
+				<div class="glass-premium rounded-2xl p-8 shadow-premium">
+					<h2 class="mb-6 text-2xl font-semibold text-dark">Domande frequenti</h2>
+					
+					<div class="space-y-4">
+						<div>
+							<h3 class="mb-2 font-semibold text-dark">Posso cambiare metodo di pagamento dopo aver ordinato?</h3>
+							<p class="text-sm text-dark/70">
+								No, il metodo di pagamento viene scelto al momento dell'ordine e non può essere modificato successivamente. Se hai necessità particolari, contattaci prima di effettuare l'ordine.
+							</p>
+						</div>
+
+						<div class="h-px bg-gradient-to-r from-transparent via-dark/10 to-transparent"></div>
+
+						<div>
+							<h3 class="mb-2 font-semibold text-dark">Cosa succede se non pago il bonifico entro 15 giorni?</h3>
+							<p class="text-sm text-dark/70">
+								Il pagamento entro 15 giorni è vincolante secondo le condizioni accettate al momento dell'ordine. In caso di mancato pagamento, ci riserviamo di intraprendere azioni legali per il recupero crediti.
+							</p>
+						</div>
+
+						<div class="h-px bg-gradient-to-r from-transparent via-dark/10 to-transparent"></div>
+
+						<div>
+							<h3 class="mb-2 font-semibold text-dark">Posso avere fattura?</h3>
+							<p class="text-sm text-dark/70">
+								Sì, la fattura viene emessa automaticamente e inviata via email. Se hai necessità di fattura con P.IVA o codice univoco, specificalo nel form d'ordine.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<Footer />
+	</body>
+</html>
+

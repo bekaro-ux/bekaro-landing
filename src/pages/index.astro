@@ -1,16 +1,628 @@
 ---
-
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import HeroStats from '../components/HeroStats.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import UrgencyIndicator from '../components/UrgencyIndicator.astro';
+import CursorFollower from '../components/CursorFollower.astro';
+import Manifesto from '../components/Manifesto.astro';
+import CarneExperience from '../components/CarneExperience.astro';
+import PreordineSection from '../components/PreordineSection.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Testimonials from '../components/Testimonials.astro';
+import BlogSection from '../components/BlogSection.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="en">
+<html lang="it">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Bekaro - Qualità che nasce dal rispetto</title>
+		<meta
+			name="description"
+			content="Carne di bovino adulto allevato al pascolo, tracciabile al 100%, per chi vuole sapere davvero cosa mangia."
+		/>
 	</head>
-	<body>
-		<h1>Astro</h1>
+
+	<body class="bg-light relative overflow-x-hidden">
+		<!-- New Simplified Header Component -->
+		<Header />
+
+		<!-- Hero Section - Single Column Compact Layout -->
+		<section
+			id="hero"
+			class="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pt-40 pb-24"
+		>
+			<!-- Animated Background Elements -->
+			<div class="pointer-events-none absolute inset-0 overflow-hidden">
+				<!-- Gradient Orbs -->
+				<div
+					class="bg-primary/10 animate-float absolute top-1/4 -left-32 h-[500px] w-[500px] rounded-full blur-[120px]"
+				>
+				</div>
+				<div
+					class="bg-secondary/8 animate-float-delayed absolute -right-32 bottom-1/4 h-[600px] w-[600px] rounded-full blur-[140px]"
+				>
+				</div>
+
+				<!-- Grid Pattern -->
+				<div
+					class="absolute inset-0 opacity-[0.03]"
+					style="background-image: radial-gradient(circle, #2b2d42 1px, transparent 1px); background-size: 32px 32px;"
+				>
+				</div>
+			</div>
+
+			<!-- Main Content Container - Single Column -->
+			<div class="relative z-10 mx-auto w-full max-w-4xl">
+				<div class="text-center">
+					<!-- Compact Headline -->
+					<div class="animate-fade-in-up mb-8 opacity-0 delay-100">
+						<h1
+							class="text-dark font-display mb-3 text-[clamp(2.5rem,6vw,4rem)] leading-[1.1] tracking-tight"
+						>
+							Qualità che<br />
+							<span class="gradient-text-enhanced">nasce dal rispetto</span>
+						</h1>
+						<p
+							class="text-dark/70 mx-auto max-w-2xl text-[clamp(1rem,2vw,1.125rem)] leading-relaxed font-light"
+						>
+							Carne di bovino adulto allevato al pascolo. Tracciabile al 100%, per chi vuole sapere <span
+								class="text-dark font-medium">davvero</span
+							> cosa mangia.
+						</p>
+					</div>
+
+					<!-- Rating & Social Proof - Compact -->
+					<div class="animate-fade-in-up mb-10 opacity-0 delay-200">
+						<div class="mb-4 flex flex-wrap items-center justify-center gap-4">
+							<!-- Rating -->
+							<div class="flex items-center gap-2">
+								<div class="flex gap-0.5">
+									<svg class="text-secondary h-4 w-4 fill-current" viewBox="0 0 24 24">
+										<path
+											d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+										></path>
+									</svg>
+									<svg class="text-secondary h-4 w-4 fill-current" viewBox="0 0 24 24">
+										<path
+											d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+										></path>
+									</svg>
+									<svg class="text-secondary h-4 w-4 fill-current" viewBox="0 0 24 24">
+										<path
+											d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+										></path>
+									</svg>
+									<svg class="text-secondary h-4 w-4 fill-current" viewBox="0 0 24 24">
+										<path
+											d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+										></path>
+									</svg>
+									<svg class="text-secondary h-4 w-4 fill-current" viewBox="0 0 24 24">
+										<path
+											d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+										></path>
+									</svg>
+								</div>
+								<span class="text-dark text-sm font-semibold">4.9</span>
+								<span class="text-dark/60 text-xs">(120+)</span>
+							</div>
+
+							<!-- Social Proof -->
+							<div class="flex items-center gap-3">
+								<div class="flex -space-x-2">
+									<div
+										class="border-light from-primary to-primary-dark flex h-8 w-8 items-center justify-center rounded-full border-2 bg-gradient-to-br text-xs font-bold text-white"
+									>
+										A
+									</div>
+									<div
+										class="border-light from-secondary-dark to-secondary flex h-8 w-8 items-center justify-center rounded-full border-2 bg-gradient-to-br text-xs font-bold text-white"
+									>
+										M
+									</div>
+									<div
+										class="border-light from-dark to-dark/80 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-gradient-to-br text-xs font-bold text-white"
+									>
+										L
+									</div>
+								</div>
+								<span class="text-dark/60 text-xs">120+ preordini</span>
+							</div>
+						</div>
+					</div>
+
+					<!-- Benefit List - Horizontal Compact -->
+					<div class="animate-fade-in-up mb-12 opacity-0 delay-300">
+						<div class="flex flex-wrap items-center justify-center gap-4 text-sm">
+							<div class="flex items-center gap-2 glass-premium-light px-4 py-3 rounded-full shadow-premium">
+								<svg
+									class="text-primary h-4 w-4 flex-shrink-0"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2.5"
+										d="M5 13l4 4L19 7"></path>
+								</svg>
+								<span class="text-dark/70 font-medium">100% Tracciabile</span>
+							</div>
+							<div class="flex items-center gap-2 glass-premium-light px-4 py-3 rounded-full shadow-premium">
+								<svg
+									class="text-primary h-4 w-4 flex-shrink-0"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2.5"
+										d="M5 13l4 4L19 7"></path>
+								</svg>
+								<span class="text-dark/70 font-medium">365 giorni al pascolo</span>
+							</div>
+							<div class="flex items-center gap-2 glass-premium-light px-4 py-3 rounded-full shadow-premium">
+								<svg
+									class="text-primary h-4 w-4 flex-shrink-0"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2.5"
+										d="M5 13l4 4L19 7"></path>
+								</svg>
+								<span class="text-dark/70 font-medium">Zero antibiotici</span>
+							</div>
+						</div>
+					</div>
+
+					<!-- CTAs - Compact -->
+					<div class="animate-fade-in-up mb-16 opacity-0 delay-400">
+						<div class="flex flex-wrap items-center justify-center gap-3">
+							<a href="/preordine" class="cta-primary magnetic-btn-strong group">
+								<span class="flex items-center gap-2">
+									<span>Preordina Ora</span>
+									<svg
+										class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+										fill="none"
+										stroke="currentColor"
+										viewBox="0 0 24 24"
+									>
+										<path
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2.5"
+											d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+									</svg>
+								</span>
+							</a>
+							<a href="#story" class="cta-secondary">
+								<span>Scopri di Più</span>
+							</a>
+						</div>
+
+						<!-- Micro-copy - Compact -->
+						<div class="text-dark/60 mt-3 flex items-center justify-center gap-4 text-xs">
+							<span class="flex items-center gap-1">
+								<svg
+									class="text-primary h-3 w-3"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M5 13l4 4L19 7"></path>
+								</svg>
+								Spedizione gratuita
+							</span>
+							<span class="flex items-center gap-1">
+								<svg
+									class="text-primary h-3 w-3"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M5 13l4 4L19 7"></path>
+								</svg>
+								Garanzia soddisfatti
+							</span>
+						</div>
+					</div>
+
+					<!-- Hero Image - Below Content -->
+					<div class="animate-fade-in-up relative opacity-0 delay-500">
+						<div class="shadow-premium-xl relative mx-auto max-w-5xl overflow-hidden rounded-2xl">
+							<img
+								src="/hero-cattle.png"
+								alt="Bovini al pascolo in ambiente naturale"
+								class="h-auto w-full object-cover"
+								style="max-height: 400px;"
+								loading="eager"
+							/>
+							<div class="from-dark/10 absolute inset-0 bg-gradient-to-t to-transparent"></div>
+
+							<!-- Floating Stats Cards - Positioned on Image -->
+							<div class="absolute right-0 bottom-4 left-0">
+								<div class="flex flex-wrap items-center justify-center gap-3 px-4">
+									<div class="glass-card-floating flex items-center gap-2 rounded-xl px-4 py-2">
+										<svg
+											class="text-primary h-5 w-5"
+											fill="none"
+											stroke="currentColor"
+											viewBox="0 0 24 24"
+										>
+											<path
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="2"
+												d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+										</svg>
+										<div>
+											<div class="text-dark text-lg font-bold">100%</div>
+											<div class="text-dark/60 text-xs font-semibold">Tracciabile</div>
+										</div>
+									</div>
+									<div class="glass-card-floating flex items-center gap-2 rounded-xl px-4 py-2">
+										<svg
+											class="text-secondary-dark h-5 w-5"
+											fill="none"
+											stroke="currentColor"
+											viewBox="0 0 24 24"
+										>
+											<path
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="2"
+												d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+											></path>
+										</svg>
+										<div>
+											<div class="text-dark text-lg font-bold">365</div>
+											<div class="text-dark/60 text-xs font-semibold">Giorni Pascolo</div>
+										</div>
+									</div>
+									<div class="glass-card-floating flex items-center gap-2 rounded-xl px-4 py-2">
+										<svg
+											class="text-dark h-5 w-5"
+											fill="none"
+											stroke="currentColor"
+											viewBox="0 0 24 24"
+										>
+											<path
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="2"
+												d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+											></path>
+										</svg>
+										<div>
+											<div class="text-dark text-lg font-bold">0</div>
+											<div class="text-dark/60 text-xs font-semibold">Antibiotici</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Scroll Down Indicator -->
+			<div
+				class="animate-fade-in absolute bottom-8 left-1/2 hidden -translate-x-1/2 opacity-0 delay-1000 lg:block"
+			>
+				<div class="group flex cursor-pointer flex-col items-center gap-2" id="scroll-indicator">
+					<span class="text-dark/40 text-xs font-medium tracking-widest uppercase">Scopri</span>
+					<div
+						class="border-dark/20 group-hover:border-dark/40 flex h-8 w-5 items-start justify-center rounded-full border-2 p-1.5 transition-colors"
+					>
+						<div class="bg-dark/40 animate-scroll-bounce h-1 w-1 rounded-full"></div>
+					</div>
+				</div>
+			</div>
+
+		</section>
+
+	<!-- Manifesto Section -->
+	<Manifesto />
+
+	<!-- Preordine Section -->
+	<PreordineSection />
+
+	<!-- Carne Experience Section -->
+	<CarneExperience />
+
+	<!-- Testimonials Section -->
+	<Testimonials />
+
+	<!-- How It Works Section -->
+	<HowItWorks />
+
+	<!-- Blog Section -->
+	<BlogSection />
+
+		<!-- Footer -->
+		<Footer />
+
+		<!-- Fixed Urgency Indicator - Modern Vertical Design with Animation -->
+		<div id="urgency-indicator" class="urgency-indicator-wrapper">
+			<div id="urgency-content" class="urgency-indicator-content" role="button" tabindex="0" aria-label="Visualizza scorte disponibili">
+				<!-- Toggle Icon - Top Right -->
+				<div class="urgency-toggle-icon">
+					<svg class="w-4 h-4 text-dark/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+					</svg>
+				</div>
+
+			<!-- Circular Progress (sempre visibile) -->
+			<div class="urgency-circle-container">
+				<svg class="urgency-circle-svg" viewBox="0 0 96 96">
+					<circle
+						cx="48"
+						cy="48"
+						r="40"
+						stroke="rgba(43, 45, 66, 0.1)"
+						stroke-width="8"
+						fill="none"></circle>
+					<circle
+						cx="48"
+						cy="48"
+						r="40"
+						stroke="url(#gradient)"
+						stroke-width="8"
+						fill="none"
+						stroke-dasharray="251.2"
+						stroke-dashoffset="75.36"
+						stroke-linecap="round"
+						class="urgency-circle-progress"></circle>
+					<defs>
+						<linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+							<stop offset="0%" style="stop-color:#ef233c;stop-opacity:1"></stop>
+							<stop offset="100%" style="stop-color:#ff4d63;stop-opacity:1"></stop>
+						</linearGradient>
+					</defs>
+				</svg>
+				<div class="urgency-circle-text">
+					<span class="text-dark text-2xl font-bold">70</span>
+					<span class="text-dark/60 text-xs font-semibold">Box</span>
+				</div>
+			</div>
+
+				<!-- Details (collapsibili) -->
+				<div class="urgency-details">
+					<!-- Vertical Text -->
+					<div class="flex flex-col items-center gap-3">
+						<div class="via-dark/20 h-px w-12 bg-gradient-to-r from-transparent to-transparent"></div>
+						<div class="writing-mode-vertical text-center">
+							<p class="text-dark/70 mb-2 text-xs font-semibold tracking-wider uppercase">
+								Disponibili
+							</p>
+							<p class="text-dark/50 text-[10px]">su 100</p>
+						</div>
+						<div class="via-dark/20 h-px w-12 bg-gradient-to-r from-transparent to-transparent"></div>
+					</div>
+
+					<!-- Pulse Indicator -->
+					<div class="mt-6 flex justify-center">
+						<span class="relative flex h-3 w-3">
+							<span
+								class="bg-primary absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
+							></span>
+							<span class="bg-primary relative inline-flex h-3 w-3 rounded-full"></span>
+						</span>
+					</div>
+
+				<!-- Urgency Label -->
+				<div class="mt-4 text-center">
+					<p class="text-primary text-[10px] font-bold tracking-widest uppercase">
+						Scorte Limitate
+					</p>
+				</div>
+
+				<!-- CTA Button -->
+				<div class="mt-6 px-2">
+					<a 
+						href="/preordine" 
+						class="urgency-cta-btn group flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-white uppercase tracking-wide transition-all duration-300 hover:bg-primary-dark hover:shadow-lg"
+					>
+						<span>Prenota ora</span>
+						<svg class="h-3 w-3 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+						</svg>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+		<!-- Waitlist Section (Hidden, for anchor) -->
+		<section id="waitlist" class="hidden"></section>
+
+		<!-- Cursor Follower Component -->
+		<CursorFollower />
+
+		<!-- Hero-Specific JavaScript -->
+		<script>
+			// ============================================
+			// URGENCY INDICATOR - Minimize on Scroll + Toggle
+			// ============================================
+			const urgencyIndicator = document.getElementById('urgency-indicator');
+			const urgencyContent = document.getElementById('urgency-content');
+			let isManuallyExpanded = false;
+			let scrollTimeout: number | null = null;
+
+			// Minimize on scroll down
+			function handleUrgencyScroll() {
+				if (scrollTimeout) {
+					clearTimeout(scrollTimeout);
+				}
+
+				scrollTimeout = window.setTimeout(() => {
+					const scrollY = window.scrollY;
+
+					// Se l'utente non ha manualmente espanso, minimizza dopo 200px di scroll
+					if (!isManuallyExpanded && scrollY > 200) {
+						urgencyIndicator?.classList.add('minimized');
+					} else if (scrollY <= 200) {
+						urgencyIndicator?.classList.remove('minimized');
+						isManuallyExpanded = false;
+					}
+				}, 100);
+			}
+
+			window.addEventListener('scroll', handleUrgencyScroll);
+
+			// Toggle su click
+			urgencyContent?.addEventListener('click', (e) => {
+				e.stopPropagation();
+				const isMinimized = urgencyIndicator?.classList.contains('minimized');
+
+				if (isMinimized) {
+					// Espandi
+					urgencyIndicator?.classList.remove('minimized');
+					isManuallyExpanded = true;
+				} else {
+					// Minimizza (solo se già scrollato)
+					if (window.scrollY > 200) {
+						urgencyIndicator?.classList.add('minimized');
+						isManuallyExpanded = false;
+					}
+				}
+			});
+
+			// Keyboard accessibility
+			urgencyContent?.addEventListener('keydown', (e: KeyboardEvent) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					urgencyContent.click();
+				}
+			});
+		</script>
+
+		<script>
+			// ============================================
+			// MAGNETIC BUTTONS (Enhanced)
+			// ============================================
+			document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+				if (btn instanceof HTMLElement) {
+					btn.addEventListener('mousemove', (e: MouseEvent) => {
+						const rect = btn.getBoundingClientRect();
+						const x = e.clientX - rect.left - rect.width / 2;
+						const y = e.clientY - rect.top - rect.height / 2;
+
+						btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.02)`;
+					});
+
+					btn.addEventListener('mouseleave', () => {
+						btn.style.transform = 'translate(0, 0) scale(1)';
+					});
+				}
+			});
+
+			document.querySelectorAll('.magnetic-btn-strong').forEach((btn) => {
+				if (btn instanceof HTMLElement) {
+					const magnetStrength = 0.45; // Forza magnetica aumentata
+					const magnetRadius = 120; // Raggio di influenza aumentato
+					
+					btn.addEventListener('mousemove', (e: MouseEvent) => {
+						const rect = btn.getBoundingClientRect();
+						const centerX = rect.left + rect.width / 2;
+						const centerY = rect.top + rect.height / 2;
+						
+						const deltaX = e.clientX - centerX;
+						const deltaY = e.clientY - centerY;
+						const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+						
+						// Effetto "sticky" più forte
+						if (distance < magnetRadius) {
+							const pullFactor = (1 - distance / magnetRadius) * magnetStrength;
+							const pullX = deltaX * pullFactor;
+							const pullY = deltaY * pullFactor;
+							
+							btn.style.transform = `translate(${pullX}px, ${pullY}px) scale(1.05)`;
+							btn.style.transition = 'transform 0.15s cubic-bezier(0.23, 1, 0.32, 1)';
+						}
+					});
+
+					btn.addEventListener('mouseleave', () => {
+						btn.style.transform = 'translate(0, 0) scale(1)';
+						btn.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+					});
+				}
+			});
+
+
+			// ============================================
+			// SCROLL INDICATOR
+			// ============================================
+			document.getElementById('scroll-indicator')?.addEventListener('click', () => {
+				window.scrollTo({
+					top: window.innerHeight,
+					behavior: 'smooth',
+				});
+			});
+
+			// ============================================
+			// TEXT REVEAL ANIMATION (Stagger)
+			// ============================================
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+							entry.target.style.opacity = '1';
+							entry.target.style.transform = 'translateY(0)';
+						}
+					});
+				},
+				{
+					threshold: 0.1,
+					rootMargin: '0px',
+				}
+			);
+
+			document.querySelectorAll('.animate-fade-in-up').forEach((el) => {
+				observer.observe(el);
+			});
+
+			// ============================================
+			// SCROLL REVEAL OBSERVER (For all sections)
+			// ============================================
+			const scrollRevealObserver = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add('revealed');
+						}
+					});
+				},
+				{
+					threshold: 0.1,
+					rootMargin: '0px 0px -100px 0px',
+				}
+			);
+
+			// Observe all elements with scroll-reveal class
+			document.querySelectorAll('.scroll-reveal').forEach((el) => {
+				scrollRevealObserver.observe(el);
+			});
+		</script>
 	</body>
 </html>

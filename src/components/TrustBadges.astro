@@ -1,0 +1,115 @@
+---
+interface Badge {
+  icon: string;
+  label: string;
+}
+
+const badges: Badge[] = [
+  { icon: 'shield-check', label: 'Tracciabilità Certificata' },
+  { icon: 'leaf', label: 'Biologico' },
+  { icon: 'heart', label: 'Benessere Animale' },
+];
+---
+
+<div class="trust-badges-container">
+  {
+    badges.map((badge) => (
+      <div class="trust-badge">
+        {badge.icon === 'shield-check' && (
+          <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+            />
+          </svg>
+        )}
+        {badge.icon === 'leaf' && (
+          <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+            />
+          </svg>
+        )}
+        {badge.icon === 'heart' && (
+          <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+            />
+          </svg>
+        )}
+        <span class="badge-label">{badge.label}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .trust-badges-container {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(43, 45, 66, 0.1);
+    border-radius: 2rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .trust-badge:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(239, 35, 60, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(43, 45, 66, 0.1);
+  }
+
+  .badge-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #ef233c;
+    flex-shrink: 0;
+  }
+
+  .badge-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2b2d42;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .trust-badges-container {
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .trust-badge {
+      padding: 0.375rem 0.75rem;
+    }
+
+    .badge-icon {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .badge-label {
+      font-size: 0.75rem;
+    }
+  }
+</style>

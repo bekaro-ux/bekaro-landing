@@ -1,0 +1,204 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+  icon: string;
+  color: 'primary' | 'secondary' | 'dark';
+}
+
+const stats: Stat[] = [
+  {
+    value: '100%',
+    label: 'Tracciabile',
+    icon: 'check-circle',
+    color: 'primary',
+  },
+  {
+    value: '0',
+    label: 'Antibiotici',
+    icon: 'shield',
+    color: 'secondary',
+  },
+  {
+    value: '365',
+    label: 'Giorni al Pascolo',
+    icon: 'sun',
+    color: 'dark',
+  },
+];
+---
+
+<div class="hero-stats-container">
+  {
+    stats.map((stat, index) => (
+      <div
+        class={`hero-stat-card glass-card-floating animate-fade-in-up opacity-0 delay-${(index + 5) * 100}`}
+        data-color={stat.color}
+      >
+        <div class="stat-icon-wrapper">
+          {stat.icon === 'check-circle' && (
+            <svg class="stat-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          )}
+          {stat.icon === 'shield' && (
+            <svg class="stat-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+              />
+            </svg>
+          )}
+          {stat.icon === 'sun' && (
+            <svg class="stat-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+          )}
+        </div>
+        <div class="stat-content">
+          <div class="stat-value">{stat.value}</div>
+          <div class="stat-label">{stat.label}</div>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .hero-stats-container {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    z-index: 10;
+  }
+
+  .hero-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    min-width: 200px;
+  }
+
+  .hero-stat-card:hover {
+    transform: translateX(-8px) scale(1.05);
+  }
+
+  .stat-icon-wrapper {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .hero-stat-card[data-color='primary'] .stat-icon-wrapper {
+    background: rgba(239, 35, 60, 0.1);
+    color: #ef233c;
+  }
+
+  .hero-stat-card[data-color='secondary'] .stat-icon-wrapper {
+    background: rgba(255, 222, 89, 0.2);
+    color: #ffc107;
+  }
+
+  .hero-stat-card[data-color='dark'] .stat-icon-wrapper {
+    background: rgba(43, 45, 66, 0.1);
+    color: #2b2d42;
+  }
+
+  .hero-stat-card:hover .stat-icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  .stat-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #2b2d42;
+    font-family: var(--font-sans);
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(43, 45, 66, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-stats-container {
+      position: static;
+      transform: none;
+      flex-direction: row;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-card {
+      min-width: auto;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .hero-stat-card:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-stats-container {
+      gap: 1rem;
+    }
+
+    .hero-stat-card {
+      padding: 1rem;
+      flex-direction: column;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+    }
+  }
+</style>

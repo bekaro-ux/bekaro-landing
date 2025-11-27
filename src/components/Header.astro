@@ -1,0 +1,435 @@
+---
+// Header component - Mega Menu
+---
+
+<header
+  id="header"
+  class="fixed top-6 left-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl -translate-x-1/2"
+>
+  <div class="mega-menu-wrapper">
+    <!-- Main Navigation Bar -->
+    <nav class="glass-premium shadow-premium-lg rounded-full px-6 py-3 relative z-10">
+      <div class="flex items-center justify-between">
+        <!-- Logo -->
+        <a
+          href="/"
+          class="flex items-center transition-opacity duration-300 hover:opacity-80"
+        >
+          <img src="/logo/logo.svg" alt="Bekaro" class="h-8 w-auto" />
+        </a>
+
+        <!-- Desktop & Mobile: Menu Trigger -->
+        <button
+          id="mega-menu-trigger"
+          class="flex items-center gap-2 text-sm font-medium text-dark/70 hover:text-dark transition-colors duration-300"
+        >
+          <span>Menu</span>
+          <svg id="menu-chevron" class="h-4 w-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        <!-- CTA Button -->
+        <a
+          href="/preordine"
+          class="bg-dark hover:bg-primary hidden items-center justify-center rounded-full px-5 py-2 text-sm font-semibold text-white transition-all duration-300 md:inline-flex"
+        >
+          Preordina
+        </a>
+      </div>
+    </nav>
+
+    <!-- Mega Menu Dropdown -->
+    <div id="mega-menu" class="mega-menu">
+      <div class="mega-menu-content glass-premium shadow-premium-xl rounded-3xl p-6 md:p-8 mt-4">
+        <div class="mega-menu-grid">
+          
+          <!-- Column 1: Scopri -->
+          <div class="mega-menu-section">
+            <h3 class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-dark/60">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+              </svg>
+              Scopri
+            </h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="/#hero" class="mega-menu-link group">
+                  <span class="font-semibold text-dark group-hover:text-primary transition-colors">Home</span>
+                  <span class="text-xs text-dark/60">Torna alla homepage</span>
+                </a>
+              </li>
+              <li>
+                <a href="/#manifesto" class="mega-menu-link group">
+                  <span class="font-semibold text-dark group-hover:text-primary transition-colors">Il Manifesto</span>
+                  <span class="text-xs text-dark/60">I nostri valori e principi</span>
+                </a>
+              </li>
+              <li>
+                <a href="/#qualita" class="mega-menu-link group">
+                  <span class="font-semibold text-dark group-hover:text-primary transition-colors">La Nostra Carne</span>
+                  <span class="text-xs text-dark/60">Qualità, tagli e trasparenza</span>
+                </a>
+              </li>
+              <li>
+                <a href="/#come-funziona" class="mega-menu-link group">
+                  <span class="font-semibold text-dark group-hover:text-primary transition-colors">Come Funziona</span>
+                  <span class="text-xs text-dark/60">Dal preordine alla consegna</span>
+                </a>
+              </li>
+              <li>
+                <a href="/testimonianze" class="mega-menu-link group">
+                  <span class="font-semibold text-dark group-hover:text-primary transition-colors">Recensioni</span>
+                  <span class="text-xs text-dark/60">Cosa dicono i clienti</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Blog & Articoli -->
+          <div class="mega-menu-section">
+            <h3 class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-dark/60">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
+              Blog & Storie
+            </h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="/blog" class="mega-menu-link group">
+                  <span class="font-semibold text-dark group-hover:text-primary transition-colors">Tutti gli Articoli</span>
+                  <span class="text-xs text-dark/60">Leggi il nostro blog</span>
+                </a>
+              </li>
+              <li>
+                <a href="/blog/mangi-filosofia-chi-alleva" class="mega-menu-link group">
+                  <span class="text-sm text-dark group-hover:text-primary transition-colors">La filosofia di chi alleva</span>
+                </a>
+              </li>
+              <li>
+                <a href="/blog/biologico-non-basta" class="mega-menu-link group">
+                  <span class="text-sm text-dark group-hover:text-primary transition-colors">Biologico non basta</span>
+                </a>
+              </li>
+              <li>
+                <a href="/blog/leggere-etichetta-carne" class="mega-menu-link group">
+                  <span class="text-sm text-dark group-hover:text-primary transition-colors">Leggere l'etichetta</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Supporto -->
+          <div class="mega-menu-section">
+            <h3 class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-dark/60">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              Supporto
+            </h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="/faq" class="mega-menu-link group">
+                  <span class="text-sm text-dark group-hover:text-primary transition-colors">FAQ</span>
+                </a>
+              </li>
+              <li>
+                <a href="/spedizioni" class="mega-menu-link group">
+                  <span class="text-sm text-dark group-hover:text-primary transition-colors">Spedizioni</span>
+                </a>
+              </li>
+              <li>
+                <a href="/pagamenti" class="mega-menu-link group">
+                  <span class="text-sm text-dark group-hover:text-primary transition-colors">Pagamenti</span>
+                </a>
+              </li>
+              <li>
+                <a href="/resi" class="mega-menu-link group">
+                  <span class="text-sm text-dark group-hover:text-primary transition-colors">Resi e Rimborsi</span>
+                </a>
+              </li>
+              <li>
+                <a href="/tracciabilita" class="mega-menu-link group">
+                  <span class="text-sm text-dark group-hover:text-primary transition-colors">Tracciabilità</span>
+                </a>
+              </li>
+              <li>
+                <a href="/contatti" class="mega-menu-link group">
+                  <span class="text-sm text-dark group-hover:text-primary transition-colors">Contattaci</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- CTA Bottom -->
+        <div class="mega-menu-cta mt-6 md:mt-8 pt-6 border-t border-dark/10">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-dark">Pronto a preordinare?</p>
+              <p class="text-xs text-dark/60">Carne tracciabile al 100%, direttamente a casa tua</p>
+            </div>
+            <a
+              href="/preordine"
+              class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-primary-dark hover:shadow-lg w-full md:w-auto justify-center"
+            >
+              <span>Preordina Ora</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Mega Menu Logic
+  const megaMenuWrapper = document.querySelector('.mega-menu-wrapper');
+  const megaMenuTrigger = document.getElementById('mega-menu-trigger');
+  const megaMenu = document.getElementById('mega-menu');
+  const menuChevron = document.getElementById('menu-chevron');
+  let isHovering = false;
+  let hoverTimeout: number;
+
+  // Check if device is desktop
+  function isDesktop() {
+    return window.innerWidth >= 768; // md breakpoint
+  }
+
+  function openMegaMenu() {
+    megaMenu?.classList.add('active');
+    menuChevron?.classList.add('rotate');
+    document.body.classList.add('menu-open');
+  }
+
+  function closeMegaMenu() {
+    megaMenu?.classList.remove('active');
+    menuChevron?.classList.remove('rotate');
+    document.body.classList.remove('menu-open');
+  }
+
+  // Desktop: Hover behavior
+  if (isDesktop()) {
+    megaMenuWrapper?.addEventListener('mouseenter', () => {
+      clearTimeout(hoverTimeout);
+      isHovering = true;
+      openMegaMenu();
+    });
+
+    megaMenuWrapper?.addEventListener('mouseleave', () => {
+      isHovering = false;
+      hoverTimeout = window.setTimeout(() => {
+        if (!isHovering) {
+          closeMegaMenu();
+        }
+      }, 200);
+    });
+  }
+
+  // Mobile: Click behavior
+  if (!isDesktop()) {
+    megaMenuTrigger?.addEventListener('click', () => {
+      const isOpen = megaMenu?.classList.contains('active');
+      if (isOpen) {
+        closeMegaMenu();
+      } else {
+        openMegaMenu();
+      }
+    });
+  }
+
+  // Close on link click in mega menu
+  document.querySelectorAll('.mega-menu-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      closeMegaMenu();
+    });
+  });
+
+  // Update behavior on resize
+  let wasDesktop = isDesktop();
+  window.addEventListener('resize', () => {
+    const nowDesktop = isDesktop();
+    if (wasDesktop !== nowDesktop) {
+      closeMegaMenu();
+      wasDesktop = nowDesktop;
+      // Re-attach appropriate event listeners
+      location.reload(); // Simple way to reset event listeners
+    }
+  });
+
+  // Smooth scroll
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (href && href !== '#' && href !== '#waitlist') {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+      }
+    });
+  });
+</script>
+
+<style>
+  /* Mega Menu Wrapper */
+  .mega-menu-wrapper {
+    position: relative;
+  }
+
+  /* Mega Menu Dropdown */
+  .mega-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    pointer-events: none;
+    max-height: 0;
+    overflow: hidden;
+  }
+
+  .mega-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  /* Scrollbar styling for mobile */
+  .mega-menu.active::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .mega-menu.active::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .mega-menu.active::-webkit-scrollbar-thumb {
+    background: rgba(43, 45, 66, 0.2);
+    border-radius: 3px;
+  }
+
+  .mega-menu-content {
+    will-change: transform, opacity;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  /* Desktop: 3 columns */
+  .mega-menu-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .mega-menu-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Mega Menu Links */
+  .mega-menu-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease;
+  }
+
+  .mega-menu-link:hover {
+    background-color: rgba(var(--color-primary-rgb), 0.05);
+  }
+
+  /* Chevron Rotation */
+  #menu-chevron.rotate {
+    transform: rotate(180deg);
+  }
+
+  /* Mega Menu Section Animation */
+  .mega-menu-section {
+    animation: fadeInUp 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  .mega-menu-section:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+
+  .mega-menu-section:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 767px) {
+    .mega-menu.active {
+      max-height: calc(100vh - 8rem);
+    }
+    
+    .mega-menu-content {
+      padding: 1.5rem;
+    }
+
+    .mega-menu-section {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(43, 45, 66, 0.1);
+    }
+
+    .mega-menu-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  /* FORCE nav bar to stay EXACTLY the same - NO hover effects */
+  #header nav.glass-premium,
+  #header nav.glass-premium:hover,
+  .mega-menu-wrapper nav.glass-premium,
+  .mega-menu-wrapper:hover nav.glass-premium,
+  .mega-menu-wrapper nav.glass-premium:hover {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(30px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 8px 32px rgba(43, 45, 66, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+    transition: none !important;
+    transform: none !important;
+  }
+</style>
+
+<style is:global>
+  /* Blur page content when menu is open */
+  body.menu-open > *:not(#header) {
+    filter: blur(10px);
+    transition: filter 0.3s ease;
+  }
+
+  body > *:not(#header) {
+    transition: filter 0.3s ease;
+  }
+</style>
