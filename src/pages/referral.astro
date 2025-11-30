@@ -1,0 +1,346 @@
+---
+import '../styles/global.css';
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Porta un Amico – Community Bekaro</title>
+    <meta name="description" content="Fai crescere la community Bekaro e accumula crediti carne per i tuoi prossimi ordini. Invita amici, guadagna vantaggi." />
+  </head>
+
+  <body class="bg-light relative overflow-x-hidden">
+    <Header />
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden bg-linear-to-b from-[#8B4513]/5 to-transparent">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="text-center mb-16">
+        <h1 class="font-display text-5xl md:text-6xl lg:text-7xl mb-6 text-[#2C1810]">
+          Porta un Amico
+        </h1>
+        <p class="text-xl md:text-2xl text-[#8B4513] max-w-3xl mx-auto font-light">
+          Fai crescere la community Bekaro e accumula crediti carne per i tuoi prossimi ordini
+        </p>
+      </div>
+
+      <!-- Value Proposition Cards -->
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-[#8B4513]/10">
+          <div class="w-14 h-14 bg-[#8B4513]/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-[#8B4513]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3 text-[#2C1810]">Invita</h3>
+          <p class="text-[#8B4513]/80 leading-relaxed">
+            Condividi il tuo codice personale con amici e familiari
+          </p>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-[#8B4513]/10">
+          <div class="w-14 h-14 bg-[#8B4513]/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-[#8B4513]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3 text-[#2C1810]">Ordina</h3>
+          <p class="text-[#8B4513]/80 leading-relaxed">
+            Il tuo amico effettua il suo primo ordine Bekaro
+          </p>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-[#8B4513]/10">
+          <div class="w-14 h-14 bg-[#8B4513]/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-[#8B4513]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3 text-[#2C1810]">Guadagna</h3>
+          <p class="text-[#8B4513]/80 leading-relaxed">
+            Accumula crediti carne da usare sui tuoi ordini
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Come Funziona -->
+  <section class="py-20">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl mb-6 text-[#2C1810]">
+          Come Funziona
+        </h2>
+        <p class="text-lg text-[#8B4513]/80 max-w-2xl mx-auto">
+          Un sistema semplice per premiare chi crede nel progetto Bekaro
+        </p>
+      </div>
+
+      <div class="space-y-12 max-w-4xl mx-auto">
+        <!-- Step 1 -->
+        <div class="flex gap-8 items-start">
+          <div class="shrink-0">
+            <div class="w-16 h-16 bg-[#8B4513] text-white rounded-2xl flex items-center justify-center font-display text-2xl">
+              1
+            </div>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display text-2xl mb-3 text-[#2C1810]">Ricevi il tuo codice personale</h3>
+            <p class="text-[#8B4513]/80 leading-relaxed mb-4">
+              Dopo il tuo primo ordine Bekaro, entri automaticamente nella Community e ricevi il tuo codice personale univoco (es. <span class="font-mono bg-[#8B4513]/10 px-2 py-1 rounded">LUCA002</span>).
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex gap-8 items-start">
+          <div class="shrink-0">
+            <div class="w-16 h-16 bg-[#8B4513] text-white rounded-2xl flex items-center justify-center font-display text-2xl">
+              2
+            </div>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display text-2xl mb-3 text-[#2C1810]">Condividi con chi vuoi</h3>
+            <p class="text-[#8B4513]/80 leading-relaxed mb-4">
+              Invia il tuo codice ad amici, familiari o conoscenti tramite WhatsApp, email o come preferisci. Non c'è limite al numero di persone che puoi invitare.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex gap-8 items-start">
+          <div class="shrink-0">
+            <div class="w-16 h-16 bg-[#8B4513] text-white rounded-2xl flex items-center justify-center font-display text-2xl">
+              3
+            </div>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display text-2xl mb-3 text-[#2C1810]">Il tuo amico effettua il primo ordine</h3>
+            <p class="text-[#8B4513]/80 leading-relaxed mb-4">
+              Quando il tuo amico ordina per la prima volta e comunica il tuo codice (ordine minimo 5 kg), il referral viene registrato come valido.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="flex gap-8 items-start">
+          <div class="shrink-0">
+            <div class="w-16 h-16 bg-[#8B4513] text-white rounded-2xl flex items-center justify-center font-display text-2xl">
+              4
+            </div>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display text-2xl mb-3 text-[#2C1810]">Accumuli Crediti Carne</h3>
+            <p class="text-[#8B4513]/80 leading-relaxed mb-4">
+              Per ogni amico che ordina, guadagni la stessa quantità di carne a un prezzo speciale di <strong class="text-[#8B4513]">26€/kg</strong> invece del prezzo standard.
+            </p>
+            <div class="bg-[#8B4513]/5 border border-[#8B4513]/20 rounded-xl p-6 mt-4">
+              <p class="text-[#8B4513] font-medium mb-2">📦 Esempio pratico:</p>
+              <p class="text-[#8B4513]/80">
+                Il tuo amico ordina <strong>5 kg di carne</strong> → Tu puoi ordinare <strong>5 kg a 26€/kg</strong> (invece di 34€/kg), risparmiando <strong>40€</strong> sul tuo prossimo ordine!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Vantaggi -->
+    <section class="py-20 bg-linear-to-b from-[#8B4513]/5 to-transparent">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl mb-6 text-[#2C1810]">
+          I Tuoi Vantaggi
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-[#8B4513]/10">
+          <div class="w-12 h-12 bg-[#8B4513]/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-[#8B4513]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl mb-3 text-[#2C1810]">Crediti Accumulabili</h3>
+          <p class="text-[#8B4513]/80">
+            Ogni referral valido si somma ai precedenti. Più amici inviti, più risparmi sui tuoi ordini futuri.
+          </p>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-[#8B4513]/10">
+          <div class="w-12 h-12 bg-[#8B4513]/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-[#8B4513]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl mb-3 text-[#2C1810]">Nessuna Scadenza Rapida</h3>
+          <p class="text-[#8B4513]/80">
+            I tuoi crediti non scadono a breve termine. Hai tutto il tempo per usarli quando vuoi.
+          </p>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-[#8B4513]/10">
+          <div class="w-12 h-12 bg-[#8B4513]/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-[#8B4513]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl mb-3 text-[#2C1810]">Sconto Automatico</h3>
+          <p class="text-[#8B4513]/80">
+            I crediti si applicano automaticamente come sconto sul tuo prossimo ordine. Nessun codice da ricordare.
+          </p>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-[#8B4513]/10">
+          <div class="w-12 h-12 bg-[#8B4513]/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-[#8B4513]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl mb-3 text-[#2C1810]">Fai Crescere la Community</h3>
+          <p class="text-[#8B4513]/80">
+            Ogni persona che inviti contribuisce a diffondere un modello di allevamento etico e sostenibile.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Rapide -->
+  <section class="py-20">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl mb-6 text-[#2C1810]">
+          Domande Frequenti
+        </h2>
+      </div>
+
+      <div class="space-y-6">
+        <details class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-[#8B4513]/10 group">
+          <summary class="font-display text-xl text-[#2C1810] cursor-pointer list-none flex items-center justify-between">
+            <span>Chi può partecipare al programma?</span>
+            <svg class="w-6 h-6 text-[#8B4513] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="text-[#8B4513]/80 mt-4 leading-relaxed">
+            Può partecipare chiunque abbia già effettuato almeno un ordine Bekaro. Dopo il primo ordine riceverai automaticamente il tuo codice personale.
+          </p>
+        </details>
+
+        <details class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-[#8B4513]/10 group">
+          <summary class="font-display text-xl text-[#2C1810] cursor-pointer list-none flex items-center justify-between">
+            <span>Posso invitare chi ha già ordinato Bekaro?</span>
+            <svg class="w-6 h-6 text-[#8B4513] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="text-[#8B4513]/80 mt-4 leading-relaxed">
+            No, il programma è valido solo per nuovi clienti che non hanno mai acquistato Bekaro prima. Questo garantisce che il sistema premi chi realmente fa crescere la community.
+          </p>
+        </details>
+
+        <details class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-[#8B4513]/10 group">
+          <summary class="font-display text-xl text-[#2C1810] cursor-pointer list-none flex items-center justify-between">
+            <span>Quanto risparmio esattamente?</span>
+            <svg class="w-6 h-6 text-[#8B4513] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="text-[#8B4513]/80 mt-4 leading-relaxed">
+            Per ogni kg ordinato dal tuo amico, tu puoi ordinare 1 kg a 26€ invece di 34€. Quindi risparmi 8€ al kg sui tuoi ordini futuri.
+          </p>
+        </details>
+
+        <details class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-[#8B4513]/10 group">
+          <summary class="font-display text-xl text-[#2C1810] cursor-pointer list-none flex items-center justify-between">
+            <span>Il mio amico riceve uno sconto?</span>
+            <svg class="w-6 h-6 text-[#8B4513] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="text-[#8B4513]/80 mt-4 leading-relaxed">
+            Il nuovo cliente paga il prezzo standard (34€/kg), ma entra nella Community Bekaro e, dal secondo ordine in poi, potrà a sua volta ricevere il suo codice personale e iniziare ad accumulare crediti.
+          </p>
+        </details>
+
+        <details class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-[#8B4513]/10 group">
+          <summary class="font-display text-xl text-[#2C1810] cursor-pointer list-none flex items-center justify-between">
+            <span>C'è un limite di persone che posso invitare?</span>
+            <svg class="w-6 h-6 text-[#8B4513] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="text-[#8B4513]/80 mt-4 leading-relaxed">
+            No, non c'è limite. Più amici inviti, più crediti accumuli. È un modo per premiare chi davvero crede nel progetto e lo fa conoscere.
+          </p>
+        </details>
+      </div>
+
+      <!-- Link Regolamento -->
+      <div class="mt-12 text-center">
+        <a 
+          href="/referral/regolamento"
+          class="inline-flex items-center gap-2 text-[#8B4513] hover:text-[#2C1810] transition-colors duration-300 font-medium group"
+        >
+          <span>Leggi il regolamento completo</span>
+          <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-linear-to-b from-[#8B4513]/5 to-transparent">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <div class="bg-linear-to-br from-[#8B4513] to-[#2C1810] rounded-3xl p-12 text-center text-white shadow-2xl">
+        <h2 class="font-display text-4xl md:text-5xl mb-6">
+          Pronto a Iniziare?
+        </h2>
+        <p class="text-xl mb-8 text-white/90 max-w-2xl mx-auto">
+          Se non hai ancora effettuato il tuo primo ordine, inizia ora. Se sei già cliente, riceverai il tuo codice personale via email o WhatsApp.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="/preordine"
+            class="inline-block bg-white text-[#8B4513] px-8 py-4 rounded-xl font-display text-lg hover:bg-white/90 transition-all duration-300 shadow-lg hover:shadow-xl"
+          >
+            Fai il Primo Ordine
+          </a>
+          <a
+            href="https://wa.me/393515642756"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-xl font-display text-lg hover:bg-white/20 transition-all duration-300 border border-white/20"
+          >
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Contattaci su WhatsApp
+          </a>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+
+      <style>
+        details summary::-webkit-details-marker {
+          display: none;
+        }
+        
+        details[open] summary {
+          margin-bottom: 1rem;
+        }
+      </style>
+    </body>
+</html>
+

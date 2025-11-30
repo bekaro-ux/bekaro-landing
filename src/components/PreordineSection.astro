@@ -37,8 +37,94 @@
 		<div class="grid gap-12 lg:grid-cols-2">
 			<!-- Left: Info -->
 			<div class="preordine-info space-y-6">
-				<!-- Tagli Inclusi -->
-				<div class="glass-premium rounded-2xl p-8 shadow-premium">
+				<!-- Badge Ordini -->
+				<div class="glass-premium rounded-2xl p-6 shadow-premium">
+					<div class="flex items-center justify-between mb-4">
+						<div class="flex items-center gap-2">
+							<span class="relative flex h-2 w-2">
+								<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+								<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+							</span>
+							<h4 class="text-xs font-semibold uppercase tracking-wider text-dark/60">Disponibilità</h4>
+						</div>
+					</div>
+
+					<div class="flex items-center justify-between">
+						<div>
+							<div class="flex items-baseline gap-2">
+								<span id="kg-current-preordine" class="text-4xl font-display font-bold text-dark">70</span>
+								<span class="text-lg text-dark/60">/ 250 kg</span>
+							</div>
+							<p class="text-xs text-dark/50 mt-1">Kg già venduti</p>
+						</div>
+
+						<div class="relative w-20 h-20">
+							<svg class="transform -rotate-90" viewBox="0 0 80 80">
+								<circle
+									cx="40"
+									cy="40"
+									r="32"
+									stroke="rgba(43, 45, 66, 0.1)"
+									stroke-width="8"
+									fill="none"
+								></circle>
+								<circle
+									id="progress-circle-preordine"
+									cx="40"
+									cy="40"
+									r="32"
+									stroke="url(#gradient-preordine)"
+									stroke-width="8"
+									fill="none"
+									stroke-dasharray="201"
+									stroke-dashoffset="60.3"
+									stroke-linecap="round"
+									class="transition-all duration-500"
+								></circle>
+								<defs>
+									<linearGradient id="gradient-preordine" x1="0%" y1="0%" x2="100%" y2="100%">
+										<stop offset="0%" style="stop-color:#ef233c;stop-opacity:1"></stop>
+										<stop offset="100%" style="stop-color:#ff4d63;stop-opacity:1"></stop>
+									</linearGradient>
+								</defs>
+							</svg>
+							<div class="absolute inset-0 flex items-center justify-center">
+								<span id="percentage-preordine" class="text-sm font-bold text-dark">28%</span>
+							</div>
+						</div>
+					</div>
+
+				<div class="mt-4 pt-4 border-t border-dark/10">
+					<p class="text-xs text-dark/50 text-center">
+						⚡ Scorte limitate - Ordina prima che finiscano
+					</p>
+				</div>
+			</div>
+
+			<!-- Prezzo Card -->
+			<div class="glass-premium rounded-2xl p-6 shadow-premium">
+				<div class="text-center">
+					<p class="text-xs uppercase tracking-wider text-dark/60 mb-2">Prezzo al kg</p>
+					<div class="flex items-baseline justify-center gap-2 mb-3">
+						<span class="text-5xl font-display font-bold text-primary">34€</span>
+						<span class="text-lg text-dark/60">/kg</span>
+					</div>
+					<div class="flex items-center justify-center gap-4 text-sm text-dark/70">
+						<div class="flex items-center gap-1">
+							<svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+							</svg>
+							<span>Spedizione gratuita</span>
+						</div>
+					</div>
+					<div class="mt-4 pt-4 border-t border-dark/10">
+						<p class="text-xs text-dark/50">Ordine minimo: <strong class="text-dark">5 kg</strong></p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Tagli Inclusi -->
+			<div class="glass-premium rounded-2xl p-8 shadow-premium">
 					<h3 class="mb-6 text-xl font-semibold tracking-tight text-dark">
 						Cosa ricevi nel tuo ordine
 					</h3>
@@ -185,12 +271,12 @@
 						</div>
 					</div>
 				</div>
-			</div>
+		</div>
 
-			<!-- Right: Form -->
-			<div class="preordine-form">
-				<form id="preordine-form" class="glass-premium rounded-2xl p-8 shadow-premium">
-					<h3 class="mb-6 text-xl font-semibold tracking-tight text-dark">Completa il tuo ordine</h3>
+		<!-- Right: Form -->
+		<div class="preordine-form">
+			<form id="preordine-form" class="glass-premium rounded-2xl p-8 shadow-premium">
+				<h3 class="mb-6 text-xl font-semibold tracking-tight text-dark">Completa il tuo ordine</h3>
 
 					<!-- Kg Selector -->
 					<div class="mb-6">
@@ -210,18 +296,11 @@
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
 								</svg>
 							</button>
-						</div>
-						<input type="hidden" id="kg-input" name="kg" value="5" required />
-						
-						<!-- Total Price -->
-						<div class="mt-4 text-center rounded-xl bg-primary/5 p-4">
-							<div class="text-xs uppercase tracking-wider text-dark/50">Totale</div>
-							<div class="text-3xl font-bold text-primary" id="total-price">€170</div>
-							<div class="text-xs text-dark/50">€34/kg · Spedizione gratuita</div>
-						</div>
 					</div>
+					<input type="hidden" id="kg-input" name="kg" value="5" required />
+				</div>
 
-					<div class="mb-6 h-px bg-gradient-to-r from-transparent via-dark/10 to-transparent"></div>
+				<div class="mb-6 h-px bg-gradient-to-r from-transparent via-dark/10 to-transparent"></div>
 
 					<!-- Nome Cognome -->
 					<div class="mb-4 grid gap-4 sm:grid-cols-2">
@@ -778,6 +857,54 @@
 			formMessageHome.style.transform = 'translateY(0)';
 		});
 	}
+
+	// Load kg data for badge
+	async function loadKgDataPreordine() {
+		try {
+			let data;
+			
+			// Try to load from localStorage first (if admin has updated it)
+			const localData = localStorage.getItem('bekaro_orders');
+			if (localData) {
+				data = JSON.parse(localData);
+			} else {
+				// Load from JSON file as fallback
+				const response = await fetch('/data/orders.json');
+				if (response.ok) {
+					data = await response.json();
+				}
+			}
+			
+			if (data) {
+				const kgCurrentEl = document.getElementById('kg-current-preordine');
+				const progressCircle = document.getElementById('progress-circle-preordine');
+				const percentageEl = document.getElementById('percentage-preordine');
+				
+				if (kgCurrentEl) {
+					kgCurrentEl.textContent = Math.round(data.currentKg).toString();
+				}
+				
+				// Update circular progress (circonferenza = 2 * π * r = 2 * 3.14159 * 32 = 201)
+				if (progressCircle) {
+					const percentage = data.currentKg / data.totalKg;
+					const dashOffset = 201 * (1 - percentage);
+					progressCircle.style.strokeDashoffset = dashOffset.toString();
+					
+					if (percentageEl) {
+						percentageEl.textContent = `${Math.round(percentage * 100)}%`;
+					}
+				}
+			}
+		} catch (error) {
+			console.error('Error loading kg data:', error);
+		}
+	}
+
+	// Load data on page load
+	loadKgDataPreordine();
+
+	// Refresh data every 60 seconds
+	setInterval(loadKgDataPreordine, 60000);
 </script>
 
 <style>

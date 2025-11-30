@@ -8,6 +8,7 @@ import CursorFollower from '../components/CursorFollower.astro';
 import Manifesto from '../components/Manifesto.astro';
 import CarneExperience from '../components/CarneExperience.astro';
 import PreordineSection from '../components/PreordineSection.astro';
+import ReferralSection from '../components/ReferralSection.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Testimonials from '../components/Testimonials.astro';
 import BlogSection from '../components/BlogSection.astro';
@@ -347,6 +348,9 @@ import Footer from '../components/Footer.astro';
 	<!-- Preordine Section -->
 	<PreordineSection />
 
+	<!-- Referral Section -->
+	<ReferralSection />
+
 	<!-- Carne Experience Section -->
 	<CarneExperience />
 
@@ -359,8 +363,8 @@ import Footer from '../components/Footer.astro';
 	<!-- Blog Section -->
 	<BlogSection />
 
-		<!-- Footer -->
-		<Footer />
+	<!-- Footer -->
+	<Footer />
 
 		<!-- Fixed Urgency Indicator - Modern Vertical Design with Animation -->
 		<div id="urgency-indicator" class="urgency-indicator-wrapper">
@@ -401,8 +405,8 @@ import Footer from '../components/Footer.astro';
 					</defs>
 				</svg>
 				<div class="urgency-circle-text">
-					<span class="text-dark text-2xl font-bold">70</span>
-					<span class="text-dark/60 text-xs font-semibold">Box</span>
+					<span id="kg-current" class="text-dark text-2xl font-bold">70</span>
+					<span class="text-dark/60 text-xs font-semibold">kg</span>
 				</div>
 			</div>
 
@@ -413,9 +417,9 @@ import Footer from '../components/Footer.astro';
 						<div class="via-dark/20 h-px w-12 bg-gradient-to-r from-transparent to-transparent"></div>
 						<div class="writing-mode-vertical text-center">
 							<p class="text-dark/70 mb-2 text-xs font-semibold tracking-wider uppercase">
-								Disponibili
+								Venduti
 							</p>
-							<p class="text-dark/50 text-[10px]">su 100</p>
+							<p class="text-dark/50 text-[10px]">su 250</p>
 						</div>
 						<div class="via-dark/20 h-px w-12 bg-gradient-to-r from-transparent to-transparent"></div>
 					</div>
@@ -489,6 +493,49 @@ import Footer from '../components/Footer.astro';
 			}
 
 			window.addEventListener('scroll', handleUrgencyScroll);
+
+			// Load kg data
+			async function loadKgData() {
+				try {
+					let data;
+					
+					// Try to load from localStorage first (if admin has updated it)
+					const localData = localStorage.getItem('bekaro_orders');
+					if (localData) {
+						data = JSON.parse(localData);
+					} else {
+						// Load from JSON file as fallback
+						const response = await fetch('/data/orders.json');
+						if (response.ok) {
+							data = await response.json();
+						}
+					}
+					
+					if (data) {
+						const kgCurrentEl = document.getElementById('kg-current');
+						const progressCircle = document.querySelector('.urgency-circle-progress') as SVGCircleElement;
+						
+						if (kgCurrentEl) {
+							kgCurrentEl.textContent = Math.round(data.currentKg).toString();
+						}
+						
+						// Update circular progress (circonferenza = 2 * π * r = 2 * 3.14159 * 40 = 251.2)
+						if (progressCircle) {
+							const percentage = data.currentKg / data.totalKg;
+							const dashOffset = 251.2 * (1 - percentage);
+							progressCircle.style.strokeDashoffset = dashOffset.toString();
+						}
+					}
+				} catch (error) {
+					console.error('Error loading kg data:', error);
+				}
+			}
+
+			// Load data on page load
+			loadKgData();
+
+			// Refresh data every 60 seconds
+			setInterval(loadKgData, 60000);
 
 			// Toggle su click
 			urgencyContent?.addEventListener('click', (e) => {
